@@ -1,26 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import {
-  MapPin,
   Calendar,
   Clock,
   Navigation,
-  Shirt,
   ExternalLink,
   Trophy,
-  Heart,
-  Gift,
-  Sparkles,
-  Star,
   CalendarPlus,
   Copy,
   Check,
   Award,
   ChevronDown,
-  Camera,
   X,
   ChevronLeft,
   ChevronRight,
-  MessageSquare,
   Send,
   Users
 } from 'lucide-react';
@@ -199,27 +191,6 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   }
 ];
 
-const INITIAL_WISHES: GuestWish[] = [
-  {
-    id: 'starter-1',
-    senderName: 'The Llames Family',
-    roleLabel: 'Family',
-    message:
-      'Happy 1st Birthday & Christening, our sweet Levi Amsthrven! May you always grow in wisdom, health, and God’s grace.',
-    createdAt: 'Pinned Note',
-    accentBg: '#CBE4F9'
-  },
-  {
-    id: 'starter-2',
-    senderName: 'Tita Lea',
-    roleLabel: 'Family',
-    message:
-      'Cheers to your very first year, little champ! Can’t wait to celebrate your big milestone and see your biggest smiles!',
-    createdAt: 'Family Wish',
-    accentBg: '#D3EED8'
-  }
-];
-
 const CARD_PASTELS = ['#CBE4F9', '#D3EED8', '#FADAD1', '#FCF0C4'];
 
 function formatNameWithTitle(name: string, type: InviteType): string {
@@ -284,7 +255,6 @@ export default function InvitationPage() {
   const [messageInput, setMessageInput] = useState('');
   const [wishSubmitted, setWishSubmitted] = useState(false);
   const [wishes, setWishes] = useState<GuestWish[]>([]);
-  const [wishesLoading, setWishesLoading] = useState(true);
 
   const [timeLeft, setTimeLeft] = useState({
     days: 0,
@@ -308,10 +278,8 @@ export default function InvitationPage() {
   // Load wishes from API
   useEffect(() => {
     const loadWishes = async () => {
-      setWishesLoading(true);
       const fetchedWishes = await fetchWishes();
       setWishes(fetchedWishes);
-      setWishesLoading(false);
     };
     loadWishes();
   }, []);
@@ -452,8 +420,6 @@ export default function InvitationPage() {
   };
 
   const isGodparent = inviteType === 'ninong' || inviteType === 'ninang';
-  const seatLabelShort =
-    reservedSeats === 1 ? '1-Seater' : `${reservedSeats}-Seater`;
   const seatLabelFull =
     reservedSeats === 1
       ? '1 Seat Reserved for You'

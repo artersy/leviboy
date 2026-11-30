@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import LandingPage from '../pages/landing';
 import EnvelopePage from '../pages/envelope';
 import InvitationPage from '../pages/invitation';

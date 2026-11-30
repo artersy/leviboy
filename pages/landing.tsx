@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Mail, Heart, ArrowRight, Copy, Check, Users } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Copy, Check } from 'lucide-react';
 
 type InviteType = 'regular' | 'ninong' | 'ninang';
 
