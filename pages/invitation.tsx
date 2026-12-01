@@ -77,9 +77,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 12,
     monthLabel: 'Month 12',
-    dateLabel: 'November 2024',
-    title: 'Almost ONE!',
-    caption: "One whole year of blessings, growth, and unforgettable memories. Let's look back at the journey!",
+    dateLabel: 'December 2026',
+    title: 'Level One Unlocked!',
+    caption: '365 days of pure magic, big milestones, and endless smiles. Levi is officially one and ready to take on the world!',
     image: '/assets/months/twelve.JPG',
     accentBg: '#FCF0C4',
     badgeColor: '#B88214'
@@ -87,9 +87,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 11,
     monthLabel: 'Month 11',
-    dateLabel: 'October 2024',
-    title: 'First Little Steps',
-    caption: 'Taking those brave first steps toward his big birthday celebration!',
+    dateLabel: 'November 2026',
+    title: 'DJ Levi in the Mix',
+    caption: 'Dropping imaginary beats with giant headphones and his most serious studio-producer stare at eleven months old.',
     image: '/assets/months/eleven.jpg',
     accentBg: '#FADAD1',
     badgeColor: '#C7654C'
@@ -97,9 +97,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 10,
     monthLabel: 'Month 10',
-    dateLabel: 'September 2024',
-    title: 'Clapping & Cheering',
-    caption: 'Cruising around the living room and getting ready for kickoff!',
+    dateLabel: 'October 2026',
+    title: 'Captain Levi, Cleared for Takeoff',
+    caption: "Trading his stroller for first-class seating on Mom's shoulders! Ten months old and cruising into the sunset.",
     image: '/assets/months/ten.jpg',
     accentBg: '#D3EED8',
     badgeColor: '#2E8540'
@@ -107,9 +107,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 9,
     monthLabel: 'Month 9',
-    dateLabel: 'August 2024',
-    title: 'Standing Tall',
-    caption: 'Clapping his hands to music and showing off his playful personality.',
+    dateLabel: 'September 2026',
+    title: 'Hype Man in Training',
+    caption: 'Nine months of cheeky grins, enthusiastic applause, and cheering on every single adventure with Dad.',
     image: '/assets/months/nine.jpg',
     accentBg: '#CBE4F9',
     badgeColor: '#3888E8'
@@ -117,9 +117,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 8,
     monthLabel: 'Month 8',
-    dateLabel: 'July 2024',
-    title: 'On the Move',
-    caption: 'Pulling himself up and waving hello to everyone he meets.',
+    dateLabel: 'August 2026',
+    title: 'VIP Brand Ambassador',
+    caption: 'Sorry, no discounts! Eight months old, sitting right by the register, and collecting royalties for his name.',
     image: '/assets/months/eigth.jpg',
     accentBg: '#FCF0C4',
     badgeColor: '#B88214'
@@ -127,9 +127,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 7,
     monthLabel: 'Month 7',
-    dateLabel: 'June 2024',
-    title: 'Adventure Time',
-    caption: 'Crawling fast and keeping Mommy and Daddy on their toes!',
+    dateLabel: 'July 2026',
+    title: 'Chief Attitude Officer',
+    caption: 'Serving his best backwards-cap pout. Seven months old and already mastering the ultimate cool-guy face!',
     image: '/assets/months/seven.jpg',
     accentBg: '#FADAD1',
     badgeColor: '#C7654C'
@@ -137,9 +137,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 6,
     monthLabel: 'Month 6',
-    dateLabel: 'May 2024',
-    title: 'Curious Explorer',
-    caption: 'Reaching for everything in sight with endless curiosity.',
+    dateLabel: 'June 2026',
+    title: 'Leg Day Champion',
+    caption: 'Halfway to one and testing out his brand-new standing superpower! Watch out floor, Levi is on the move.',
     image: '/assets/months/six.jpg',
     accentBg: '#D3EED8',
     badgeColor: '#2E8540'
@@ -147,9 +147,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 5,
     monthLabel: 'Month 5',
-    dateLabel: 'April 2024',
-    title: 'Halfway Milestone',
-    caption: 'Five months of pure joy, sitting up tall, and tasting first bites.',
+    dateLabel: 'May 2026',
+    title: 'Seeing Everything in 4K',
+    caption: 'Five months old and discovering that the whole wide world is the coolest place he has ever seen!',
     image: '/assets/months/five.jpg',
     accentBg: '#CBE4F9',
     badgeColor: '#3888E8'
@@ -157,9 +157,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 4,
     monthLabel: 'Month 4',
-    dateLabel: 'March 2024',
-    title: 'Rolling Star',
-    caption: 'Mastering rolls across the playmat and grabbing his favorite toys.',
+    dateLabel: 'April 2026',
+    title: 'Cheeky Wink & Big Cheers',
+    caption: 'Four months old and tossing out his best playful wink! Even his twin teddy bear bib is cheering him on.',
     image: '/assets/months/four.jpg',
     accentBg: '#FCF0C4',
     badgeColor: '#B88214'
@@ -167,9 +167,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 3,
     monthLabel: 'Month 3',
-    dateLabel: 'February 2024',
-    title: 'Giggles & Coos',
-    caption: 'Finding his voice and filling the whole house with belly laughs.',
+    dateLabel: 'March 2026',
+    title: 'Mini CEO on Duty',
+    caption: 'Looking sharp and ready to steal the spotlight! Three months old and already the boss of the house.',
     image: '/assets/months/three.jpg',
     accentBg: '#FADAD1',
     badgeColor: '#C7654C'
@@ -177,9 +177,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 2,
     monthLabel: 'Month 2',
-    dateLabel: 'January 2024',
-    title: 'Growing Strong',
-    caption: 'Holding his head up high and discovering the world around him.',
+    dateLabel: 'February 2026',
+    title: 'Professional Cheek Model',
+    caption: 'Two months of non-stop cuddles and working the camera with cheeks scientifically proven to be irresistible.',
     image: '/assets/months/two.jpg',
     accentBg: '#D3EED8',
     badgeColor: '#2E8540'
@@ -187,9 +187,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 1,
     monthLabel: 'Month 1',
-    dateLabel: 'December 2023',
-    title: 'First Sweet Smiles',
-    caption: 'Bright eyes, sleepy stretches, and the sweetest morning grins.',
+    dateLabel: 'January 2026',
+    title: 'Sweet Dreams, Big Smiles',
+    caption: 'One month old and already flashing a million-dollar toothless grin that brightens the whole room.',
     image: '/assets/months/one.jpg',
     accentBg: '#CBE4F9',
     badgeColor: '#3888E8'
@@ -197,9 +197,9 @@ const LEVI_MILESTONES: MilestoneItem[] = [
   {
     monthNumber: 0,
     monthLabel: 'Month 0',
-    dateLabel: 'November 2023',
-    title: 'Where It All Began',
-    caption: "Our little MVP arrived and stole everyone's hearts from day one.",
+    dateLabel: 'December 2025',
+    title: 'Tiny Bundle of Magic',
+    caption: "Our sweetest little adventure just began! Wrapped up cozy and already melting everyone's hearts from day one.",
     image: '/assets/months/zero.jpg',
     accentBg: '#FCF0C4',
     badgeColor: '#B88214'
