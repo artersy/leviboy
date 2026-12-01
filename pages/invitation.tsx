@@ -4,7 +4,6 @@ import {
   Clock,
   Navigation,
   ExternalLink,
-  Trophy,
   CalendarPlus,
   Copy,
   Check,
@@ -13,8 +12,7 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Send,
-  Users
+  Send
 } from 'lucide-react';
 import { fetchWishes, submitWish } from '../utils/wishesApi';
 
@@ -874,110 +872,6 @@ export default function InvitationPage() {
             </div>
           </div>
         )}
-      </section>
-
-      {/* SCHEDULE SECTION */}
-      <section className="bg-gradient-to-b from-[#EAF6E5] to-[#F2F9EF] px-4 py-20">
-        <div className="mx-auto max-w-5xl">
-          <div className="mb-12 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#D6EEFC] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#3888E8] uppercase">
-              Event Timeline
-            </span>
-            <h2 className="font-fraunces text-3xl font-black text-[#0D266B] sm:text-5xl">
-              Schedule of Events
-            </h2>
-          </div>
-
-          <div className="grid items-center gap-10 md:grid-cols-2">
-            {/* Arch Photo */}
-            <div className="order-2 flex items-center justify-center md:order-1">
-              <div className="relative">
-                <div className="absolute -inset-4 rounded-3xl bg-gradient-to-br from-[#CBE4F9] to-[#D3EED8] opacity-40 blur-2xl" />
-                <div className="relative h-96 w-full max-w-sm overflow-hidden rounded-3xl shadow-2xl ring-4 ring-white">
-                  <img
-                    src="/assets/arc.JPG"
-                    alt="Celebration Venue Arch"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            {/* Timeline Cards */}
-            <div className="order-1 space-y-6 md:order-2">
-              <div className="grid gap-4">
-                <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-[#D3EED8] to-[#CBE4F9] px-6 py-4 shadow-md">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-white shadow">
-                    <Calendar className="h-6 w-6 text-[#3888E8]" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold tracking-wider text-[#0D266B]/70 uppercase">Date</p>
-                    <p className="text-base font-black text-[#0D266B] sm:text-lg">
-                      December 12, 2026 (Saturday)
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 rounded-2xl bg-gradient-to-r from-[#FADAD1] to-[#FCF0C4] px-6 py-4 shadow-md">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-white shadow">
-                    <Clock className="h-6 w-6 text-[#E89B4C]" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold tracking-wider text-[#0D266B]/70 uppercase">Time</p>
-                    <p className="text-base font-black text-[#0D266B] sm:text-lg">1:00 PM onwards</p>
-                  </div>
-                </div>
-
-                <div className="flex items-center gap-4 rounded-2xl border-2 border-[#74B488]/30 bg-white px-6 py-4 shadow-md">
-                  <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full bg-[#D3EED8] shadow-inner">
-                    <Users className="h-6 w-6 text-[#2E8540]" />
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold tracking-wider text-[#0D266B]/70 uppercase">
-                      Seat Allocation
-                    </p>
-                    <p className="text-base font-black text-[#0D266B] sm:text-lg">
-                      {reservedSeats === 1
-                        ? '1-Seater Reserved (1 Seat)'
-                        : `${reservedSeats}-Seater Reserved (${reservedSeats} Seats)`}
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <div>
-                <p className="mb-3 flex items-center gap-2 text-xs font-extrabold tracking-wider text-[#0D266B]/70 uppercase">
-                  <Trophy className="h-4 w-4 text-[#E89B4C]" />
-                  Party Game Plan
-                </p>
-
-                <div className="space-y-3">
-                  <div className="flex items-start gap-4 rounded-2xl bg-[#3888E8] px-5 py-4 text-white shadow-lg">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white/20 font-black">
-                      1
-                    </div>
-                    <div>
-                      <p className="text-xs font-extrabold tracking-wider uppercase opacity-90">1:00 PM</p>
-                      <p className="text-base font-bold">Christening & Blessing Ceremony</p>
-                      <p className="mt-0.5 text-xs opacity-85">Join us for this sacred milestone</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-4 rounded-2xl bg-[#E89B4C] px-5 py-4 text-white shadow-lg">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full bg-white/20 font-black">
-                      2
-                    </div>
-                    <div>
-                      <p className="text-xs font-extrabold tracking-wider uppercase opacity-90">2:30 PM</p>
-                      <p className="text-base font-bold">Reception, Games & Cake Smash</p>
-                      <p className="mt-0.5 text-xs opacity-85">Time for food, fun, and celebration!</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
 
       {/* DRESS CODE SECTION */}
