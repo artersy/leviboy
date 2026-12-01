@@ -58,12 +58,12 @@ function parseInviteSearch(search: string) {
   let inviteType: InviteType = 'regular';
   let extractedName = withoutSeatsSuffix;
 
-  if (/^ninong/i.test(withoutSeatsSuffix)) {
+  if (/^ninong[-_\s]*/i.test(withoutSeatsSuffix)) {
     inviteType = 'ninong';
-    extractedName = withoutSeatsSuffix.replace(/^ninong/i, '');
-  } else if (/^ninang/i.test(withoutSeatsSuffix)) {
+    extractedName = withoutSeatsSuffix.replace(/^ninong[-_\s]*/i, '');
+  } else if (/^ninang[-_\s]*/i.test(withoutSeatsSuffix)) {
     inviteType = 'ninang';
-    extractedName = withoutSeatsSuffix.replace(/^ninang/i, '');
+    extractedName = withoutSeatsSuffix.replace(/^ninang[-_\s]*/i, '');
   }
 
   const guestName = extractedName.replace(/-/g, ' ').trim() || 'Guest';
@@ -417,11 +417,11 @@ export default function InvitationPage() {
   const googleCalendarUrl = (() => {
     const params = new URLSearchParams({
       action: 'TEMPLATE',
-      text: "Levi Amsthrven's 1st Birthday & Christening",
+      text: "Levi Amsthrven's 1st Birthday & Dedication",
       dates: '20261212T130000/20261212T170000',
       ctz: 'Asia/Manila',
       location: 'Kenny Rogers Roasters - Pasig Shaw Branch, Shaw Boulevard, Pasig City, Metro Manila',
-      details: `Join us as we celebrate Levi Amsthrven turning ONE and getting blessed!\n\nReserved Seats: ${
+      details: `Join us as we celebrate Levi Amsthrven turning ONE and his Dedication!\n\nReserved Seats: ${
         reservedSeats === 1 ? '1 Seat' : `${reservedSeats} Seats`
       }\nDress Code: Pastel Paradise`
     });
@@ -482,6 +482,8 @@ export default function InvitationPage() {
   };
 
   const isGodparent = inviteType === 'ninong' || inviteType === 'ninang';
+  const godparentTitle =
+    inviteType === 'ninong' ? 'Ninong' : inviteType === 'ninang' ? 'Ninang' : '';
   const seatLabelFull =
     reservedSeats === 1 ? '1 VIP Seat Reserved' : `${reservedSeats} VIP Seats Reserved`;
 
@@ -515,6 +517,10 @@ export default function InvitationPage() {
           box-shadow: 0 10px 0 #FCF0C4, 0 18px 30px -8px rgba(13, 38, 107, 0.14);
         }
 
+        .hero-title-glow {
+          text-shadow: 0 6px 26px rgba(9, 29, 84, 0.65);
+        }
+
         .no-scrollbar::-webkit-scrollbar {
           display: none;
         }
@@ -528,8 +534,8 @@ export default function InvitationPage() {
           to { opacity: 1; transform: translateY(0); }
         }
         @keyframes floatSlow {
-          0%, 100% { transform: translateY(0px) rotate(-3deg); }
-          50% { transform: translateY(-7px) rotate(3deg); }
+          0%, 100% { transform: translateY(0px) rotate(-4deg); }
+          50% { transform: translateY(-8px) rotate(4deg); }
         }
         .animate-fade-up {
           animation: fadeUp 0.75s ease-out both;
@@ -543,138 +549,183 @@ export default function InvitationPage() {
       `}</style>
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden px-4 pt-12 pb-6">
+      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden px-4 pt-12 pb-12 sm:px-8 sm:pt-14 sm:pb-14">
+        {/* Background Photo */}
         <div
           className="absolute inset-0 scale-105 bg-cover bg-center"
           style={{ backgroundImage: 'url(/assets/hero-bg.jpg)' }}
         />
-        {/* Soft dreamy gradient overlay so pastel accents glow */}
-        <div className="absolute inset-0 bg-gradient-to-b from-[#091D54]/70 via-[#15428A]/55 to-[#0D266B]/80 backdrop-blur-[2px]" />
 
-        {/* Subtle pastel bokeh orbs */}
-        <div className="pointer-events-none absolute top-16 -left-16 h-64 w-64 rounded-full bg-[#CBE4F9]/20 blur-3xl" />
-        <div className="pointer-events-none absolute right-0 bottom-24 h-72 w-72 rounded-full bg-[#FADAD1]/20 blur-3xl" />
+        {/* Edge-weighted gradient overlay: darker at top/sides for text contrast, clearer in the middle for Levi */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#091D54]/75 via-[#0D266B]/20 to-[#091D54]/80" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#091D54]/65 via-transparent to-[#091D54]/65" />
 
-        <div className="relative z-10 mx-auto my-auto w-full max-w-6xl">
-          {/* Top Guest Pass & Greeting Header */}
-          <div className="animate-fade-up mb-8 flex flex-col items-center text-center">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#FCF0C4] uppercase shadow-lg backdrop-blur-md">
+        {/* Subtle Floating Pastel Sports Stickers */}
+        <div className="animate-float pointer-events-none absolute top-28 right-8 hidden h-12 w-12 items-center justify-center rounded-2xl border-2 border-white/40 bg-[#FCF0C4]/20 text-[#FCF0C4] backdrop-blur-md xl:flex">
+          <Trophy className="h-6 w-6" />
+        </div>
+        <div
+          className="animate-float pointer-events-none absolute top-28 left-8 hidden h-11 w-11 items-center justify-center rounded-full border-2 border-white/40 bg-[#CBE4F9]/20 text-[#CBE4F9] backdrop-blur-md xl:flex"
+          style={{ animationDelay: '1.5s' }}
+        >
+          <Star className="h-5 w-5 fill-[#CBE4F9]/40" />
+        </div>
+
+        {/* 1. TOP GUEST GREETING — Lowered into the balloon arch space right above Levi's hat */}
+        <div className="animate-fade-up relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+          <div className="mb-2.5 flex flex-wrap items-center justify-center gap-2">
+            {isGodparent && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-[#CBE4F9]/75 bg-[#CBE4F9]/30 px-3.5 py-1 text-xs font-black tracking-wider text-white uppercase shadow-md backdrop-blur-md">
+                <Award className="h-3.5 w-3.5 text-[#FCF0C4]" />
+                <span>VIP {godparentTitle}</span>
+              </span>
+            )}
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-white/35 bg-[#091D54]/65 px-4 py-1 text-xs font-extrabold tracking-wider text-[#FCF0C4] uppercase shadow-md backdrop-blur-md">
               <Ticket className="h-3.5 w-3.5 text-[#FCF0C4]" />
               <span>{seatLabelFull}</span>
             </div>
-
-            <p className="font-fredoka text-2xl font-semibold text-white drop-shadow-md sm:text-4xl">
-              Hi{inviteType === 'ninong' && ', Ninong'}
-              {inviteType === 'ninang' && ', Ninang'}{' '}
-              <span className="text-[#FCF0C4]">{guestName}</span>!
-            </p>
-            <p className="mt-1.5 text-sm font-semibold tracking-wide text-white/85 sm:text-base">
-              You’re drafted to Team Levi! Join us as we celebrate
-            </p>
           </div>
 
-          {/* Main Hero Split Card */}
-          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
-            {/* Left Side: Celebrant Jersey-Style Title */}
-            <div className="animate-fade-up delay-100 flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
-              <div className="mb-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCF0C4] px-3.5 py-1 text-[11px] font-black tracking-widest text-[#8A5A00] uppercase shadow">
+          <p className="font-fredoka text-4xl leading-tight font-bold text-white drop-shadow-lg sm:text-4xl lg:text-4xl">
+            Hi{isGodparent ? `, ${godparentTitle}` : ''}{' '}
+            <span className="text-[#FCF0C4] underline decoration-[#FADAD1]/85 decoration-wavy decoration-2 underline-offset-4">
+              {guestName}
+            </span>
+            !
+          </p>
+          <p className="mt-1.5 max-w-md text-sm font-semibold tracking-wide text-white/95 drop-shadow sm:max-w-none sm:text-base">
+            You’re on the starting lineup! Join us as we celebrate
+          </p>
+        </div>
+
+        {/* 2. BOTTOM-FRAMED SPLIT SHOWCASE — Extra top spacing on mobile so Levi's face stays uncovered */}
+        <div className="relative z-10 mx-auto mt-auto w-full max-w-[90rem] pt-72 sm:pt-80 lg:pt-20">
+          <div className="grid items-end gap-5 lg:grid-cols-12 lg:gap-4">
+            {/* Left Wing (Cols 1-5): Celebrant Name & Action Buttons */}
+            <div className="animate-fade-up delay-100 flex flex-col items-center text-center lg:col-span-5 lg:items-start lg:text-left">
+              <div className="mb-3 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCF0C4] px-3.5 py-1 text-xs font-black tracking-widest text-[#8A5A00] uppercase shadow-md">
                   <Trophy className="h-3.5 w-3.5 text-[#D98218]" />
-                  Rookie of the Year • #01
+                  Rookie • #01
                 </span>
-                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-[#D3EED8] uppercase backdrop-blur-md">
-                  1st Birthday & Christening
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-[#091D54]/60 px-3.5 py-1 text-xs font-extrabold tracking-widest text-[#D3EED8] uppercase backdrop-blur-md">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  1st Birthday & Dedication
                 </span>
               </div>
 
-              <h1 className="font-fredoka text-6xl leading-[0.95] font-bold tracking-tight text-white drop-shadow-xl sm:text-7xl xl:text-8xl">
+              <h1 className="hero-title-glow font-fredoka text-5xl leading-[0.94] font-bold tracking-tight text-white sm:text-6xl lg:text-6xl xl:text-7xl 2xl:text-8xl">
                 LEVI
                 <span className="mt-1 block bg-gradient-to-r from-[#FCF0C4] via-[#FADAD1] to-[#CBE4F9] bg-clip-text text-transparent">
                   AMSTHRVEN
                 </span>
               </h1>
 
-              {/* Action Buttons */}
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5 lg:justify-start">
                 <a
                   href={googleCalendarUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#FCF0C4] px-6 py-3.5 text-sm font-black text-[#0D266B] shadow-[0_6px_0_#E5C66B] transition-all hover:-translate-y-0.5 active:translate-y-0.5"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#FCF0C4] px-5 py-3 text-xs font-black text-[#0D266B] shadow-[0_5px_0_#E2C062] transition-all hover:-translate-y-0.5 active:translate-y-0.5 sm:px-6 sm:py-3.5 sm:text-sm"
                 >
                   <CalendarPlus className="h-4 w-4 text-[#C77324]" />
-                  <span>Save the Date</span>
+                  <span>Add to Calendar</span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#0D266B]/60" />
                 </a>
 
                 <a
                   href="#venue-section"
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 bg-white/15 px-5 py-3 text-sm font-extrabold text-white backdrop-blur-md transition hover:bg-white/25"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-white/45 bg-[#091D54]/55 px-4 py-2.5 text-xs font-extrabold text-white backdrop-blur-md transition hover:bg-white/25 sm:px-5 sm:py-3 sm:text-sm"
                 >
                   <MapPin className="h-4 w-4 text-[#CBE4F9]" />
-                  <span>View Venue</span>
+                  <span>Venue & Map</span>
                 </a>
               </div>
             </div>
 
-            {/* Right Side: Game Day Ticket & Live Countdown */}
-            <div className="animate-fade-up delay-200 lg:col-span-5">
-              <div className="rounded-[2rem] border-2 border-white/30 bg-white/15 p-5 shadow-2xl backdrop-blur-md sm:p-6">
-                <div className="mb-4 flex items-center justify-between border-b border-dashed border-white/30 pb-3">
-                  <span className="text-[11px] font-black tracking-widest text-[#FCF0C4] uppercase">
-                    Game Day Pass
+            {/* Center Spacer (Cols 6-7 on Desktop): Open window so Levi isn't covered */}
+            <div className="hidden lg:col-span-2 lg:block" />
+
+            {/* Right Wing (Cols 8-12): Compact Official Game Pass so it stays low and neat */}
+            <div className="animate-fade-up delay-200 mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
+              <div className="relative rounded-3xl border-2 border-white/40 bg-[#091D54]/55 p-3.5 shadow-2xl backdrop-blur-md sm:p-4">
+                {/* Decorative Ticket Cutout Notches */}
+                <div className="pointer-events-none absolute top-[54%] -left-2.5 h-5 w-5 -translate-y-1/2 rounded-full bg-[#0D266B]" />
+                <div className="pointer-events-none absolute top-[54%] -right-2.5 h-5 w-5 -translate-y-1/2 rounded-full bg-[#0D266B]" />
+
+                {/* Ticket Top Header */}
+                <div className="mb-2.5 flex items-center justify-between border-b border-dashed border-white/35 pb-2">
+                  <span className="inline-flex items-center gap-1.5 text-[10px] font-black tracking-widest text-[#FCF0C4] uppercase sm:text-[11px]">
+                    <Star className="h-3 w-3 fill-[#FCF0C4]" />
+                    Official Game Pass
                   </span>
                   <span className="rounded-full bg-[#D3EED8]/25 px-2.5 py-0.5 text-[10px] font-extrabold text-[#D3EED8] uppercase">
                     Pastel Paradise
                   </span>
                 </div>
 
-                {/* Date & Time Blocks */}
-                <div className="mb-4 grid grid-cols-2 gap-3">
-                  <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-left shadow-md">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#CBE4F9]">
-                      <Calendar className="h-5 w-5 text-[#2563EB]" />
+                {/* Date & Time Cards */}
+                <div className="mb-2.5 grid grid-cols-2 gap-2.5">
+                  <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 text-left shadow-md">
+                    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#CBE4F9]">
+                      <Calendar className="h-4 w-4 text-[#2563EB]" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
+                      <p className="text-[9px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
                         Date
                       </p>
-                      <p className="text-sm font-black text-[#0D266B]">Dec 12, 2026</p>
-                      <p className="text-[11px] font-bold text-[#3888E8]">Saturday</p>
+                      <p className="text-xs font-black text-[#0D266B] sm:text-sm">Dec 12, 2026</p>
+                      <p className="text-[10px] font-bold text-[#3888E8]">Saturday</p>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-left shadow-md">
-                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FADAD1]">
-                      <Clock className="h-5 w-5 text-[#D96B43]" />
+                  <div className="flex items-center gap-2.5 rounded-xl bg-white/95 p-2.5 text-left shadow-md">
+                    <div className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg bg-[#FADAD1]">
+                      <Clock className="h-4 w-4 text-[#D96B43]" />
                     </div>
                     <div>
-                      <p className="text-[10px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
+                      <p className="text-[9px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
                         Kickoff
                       </p>
-                      <p className="text-sm font-black text-[#0D266B]">1:00 PM</p>
-                      <p className="text-[11px] font-bold text-[#D96B43]">Onwards</p>
+                      <p className="text-xs font-black text-[#0D266B] sm:text-sm">1:00 PM</p>
+                      <p className="text-[10px] font-bold text-[#D96B43]">Onwards</p>
                     </div>
                   </div>
                 </div>
 
-                {/* Live Countdown Strip */}
-                <div className="rounded-2xl bg-[#091D54]/55 p-4 text-center">
-                  <p className="mb-2.5 text-[10px] font-extrabold tracking-widest text-[#CBE4F9] uppercase">
+                {/* Compact Stadium Scoreboard Countdown */}
+                <div className="rounded-xl border border-white/15 bg-[#091D54]/75 px-3 py-2.5 text-center shadow-inner">
+                  <p className="mb-1.5 text-[9px] font-extrabold tracking-widest text-[#CBE4F9] uppercase">
                     Countdown to Kickoff
                   </p>
                   <div className="grid grid-cols-4 gap-2">
                     {[
-                      { label: 'Days', value: timeLeft.days, bg: 'bg-[#CBE4F9]/20 text-[#CBE4F9]' },
-                      { label: 'Hours', value: timeLeft.hours, bg: 'bg-[#D3EED8]/20 text-[#D3EED8]' },
-                      { label: 'Mins', value: timeLeft.minutes, bg: 'bg-[#FADAD1]/20 text-[#FADAD1]' },
-                      { label: 'Secs', value: timeLeft.seconds, bg: 'bg-[#FCF0C4]/20 text-[#FCF0C4]' }
+                      {
+                        label: 'Days',
+                        value: timeLeft.days,
+                        accent: 'border-[#CBE4F9]/40 bg-[#CBE4F9]/15 text-[#CBE4F9]'
+                      },
+                      {
+                        label: 'Hours',
+                        value: timeLeft.hours,
+                        accent: 'border-[#D3EED8]/40 bg-[#D3EED8]/15 text-[#D3EED8]'
+                      },
+                      {
+                        label: 'Mins',
+                        value: timeLeft.minutes,
+                        accent: 'border-[#FADAD1]/40 bg-[#FADAD1]/15 text-[#FADAD1]'
+                      },
+                      {
+                        label: 'Secs',
+                        value: timeLeft.seconds,
+                        accent: 'border-[#FCF0C4]/40 bg-[#FCF0C4]/15 text-[#FCF0C4]'
+                      }
                     ].map((unit) => (
-                      <div key={unit.label} className={`rounded-xl py-2.5 ${unit.bg}`}>
-                        <p className="font-fredoka text-2xl font-bold text-white sm:text-3xl">
+                      <div key={unit.label} className={`rounded-lg border py-1.5 ${unit.accent}`}>
+                        <p className="font-fredoka text-lg font-bold text-white sm:text-2xl">
                           {String(unit.value).padStart(2, '0')}
                         </p>
-                        <p className="text-[10px] font-extrabold tracking-wider uppercase opacity-90">
+                        <p className="text-[9px] font-extrabold tracking-wider uppercase">
                           {unit.label}
                         </p>
                       </div>
@@ -684,17 +735,33 @@ export default function InvitationPage() {
               </div>
             </div>
           </div>
+
+          {/* Scroll Indicator */}
+          <div className="mt-5 flex justify-center">
+            <a
+              href="#whats-in-store"
+              aria-label="Scroll to invitation details"
+              className="flex h-9 w-9 animate-bounce items-center justify-center rounded-full border-2 border-white/40 bg-[#091D54]/45 text-white backdrop-blur-sm transition hover:bg-white/25"
+            >
+              <ChevronDown className="h-4 w-4" />
+            </a>
+          </div>
         </div>
 
-        {/* Scroll Indicator */}
-        <div className="relative z-10 mt-8 flex justify-center">
-          <a
-            href="#whats-in-store"
-            aria-label="Scroll to invitation details"
-            className="flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
+        {/* Bottom Scalloped Cloud Edge into Next Section */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 overflow-hidden leading-none">
+          <svg
+            viewBox="0 0 1440 48"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-6 w-full sm:h-10"
+            preserveAspectRatio="none"
           >
-            <ChevronDown className="h-5 w-5" />
-          </a>
+            <path
+              d="M0 24C120 48 240 0 360 24C480 48 600 0 720 24C840 48 960 0 1080 24C1200 48 1320 0 1440 24V48H0V24Z"
+              fill="#E5F6E8"
+            />
+          </svg>
         </div>
       </section>
 
@@ -723,10 +790,10 @@ export default function InvitationPage() {
                 <Heart className="h-7 w-7 fill-[#2563EB]/20" />
               </div>
               <h3 className="font-fredoka mb-2 text-xl font-bold text-[#0D266B]">
-                Christening Blessing
+                Dedication Blessing
               </h3>
               <p className="text-sm leading-relaxed text-[#0D266B]/75">
-                A sacred blessing as Levi begins his spiritual journey surrounded by family and godparents.
+                A sacred blessing as Levi is dedicated to the Lord surrounded by family and godparents.
               </p>
             </div>
 
@@ -1148,7 +1215,7 @@ export default function InvitationPage() {
                     <div className="inline-flex items-center gap-2 rounded-full bg-[#CBE4F9] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#0D266B] uppercase shadow-sm">
                       <Award className="h-4 w-4 text-[#2563EB]" />
                       <span>
-                        Godparent Honor: {inviteType === 'ninong' ? 'Ninong' : 'Ninang'} {guestName}
+                        Godparent Honor: {godparentTitle} {guestName}
                       </span>
                     </div>
                   </div>
@@ -1160,12 +1227,12 @@ export default function InvitationPage() {
 
                 {isGodparent && (
                   <p className="mb-5 rounded-2xl bg-[#FADAD1]/45 p-4 text-center text-sm leading-relaxed font-semibold text-[#8E3524] sm:text-base">
-                    Dearest {inviteType === 'ninong' ? 'Ninong' : 'Ninang'} {guestName}, thank you for accepting the special honor of guiding and praying for Levi as he grows in faith and love.
+                    Dearest {godparentTitle} {guestName}, thank you for accepting the special honor of guiding and praying for Levi as he grows in faith and love.
                   </p>
                 )}
 
                 <p className="mb-5 text-center text-sm leading-relaxed text-[#0D266B] sm:text-base">
-                  Your presence, prayers, and warm wishes are the greatest gifts Levi could ever receive as he celebrates his first year and receives God’s blessing. We have reserved{' '}
+                  Your presence, prayers, and warm wishes are the greatest gifts Levi could ever receive as he celebrates his first year and his dedication to the Lord. We have reserved{' '}
                   <span className="rounded-lg bg-[#FCF0C4] px-2 py-0.5 font-extrabold text-[#8A5A00]">
                     {reservedSeats === 1 ? '1 seat' : `${reservedSeats} seats`}
                   </span>{' '}
@@ -1189,7 +1256,7 @@ export default function InvitationPage() {
             <div className="flex flex-col justify-between">
               <div className="mb-6 text-center">
                 <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#FADAD1] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#8E3524] uppercase shadow-sm">
-                  Locker Room Notes
+                  Birthday & Dedication Wishes
                 </span>
                 <h2 className="font-fredoka mb-2 text-2xl font-bold text-[#0D266B] sm:text-4xl">
                   Send a Wish to Levi
@@ -1214,7 +1281,7 @@ export default function InvitationPage() {
                     </label>
                     {isGodparent && (
                       <span className="rounded-full bg-[#CBE4F9] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0D266B]">
-                        {inviteType === 'ninong' ? 'Ninong' : 'Ninang'}
+                        {godparentTitle}
                       </span>
                     )}
                   </div>
@@ -1333,17 +1400,42 @@ export default function InvitationPage() {
         </div>
       </section>
 
-      {/* FOOTER */}
-      <footer className="relative overflow-hidden border-t-2 border-[#D3EED8] bg-[#EAF6E5] px-4 py-16 text-center">
-        <div className="mx-auto max-w-2xl">
-          <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCF0C4] text-[#D98218] shadow-sm">
-            <Trophy className="h-6 w-6" />
+      {/* FOOTER WITH BACKGROUND IMAGE (/assets/footer.*) */}
+      <footer className="relative flex min-h-[430px] flex-col justify-end overflow-hidden border-t-2 border-[#D3EED8] px-4 pt-48 pb-10 text-center sm:min-h-[540px] sm:pt-64 sm:pb-12 lg:min-h-[640px] lg:pb-16">
+        <img
+          src="/assets/footer.jpg"
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-[center_22%]"
+          onError={(e) => {
+            const img = e.currentTarget as HTMLImageElement;
+            if (!img.dataset.triedPng) {
+              img.dataset.triedPng = 'true';
+              img.src = '/assets/footer.png';
+            } else if (!img.dataset.triedUpperJpg) {
+              img.dataset.triedUpperJpg = 'true';
+              img.src = '/assets/footer.JPG';
+            } else {
+              img.style.display = 'none';
+            }
+          }}
+        />
+        {/* Clear upper/middle area for the family's faces, darker gradient at the bottom for crisp text */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#091D54]/25 via-[#091D54]/20 to-[#091D54]/90" />
+
+        <div className="relative z-10 mx-auto max-w-xl">
+          <div className="mx-auto mb-3 inline-flex h-11 w-11 items-center justify-center rounded-2xl border border-white/35 bg-[#FCF0C4]/25 text-[#FCF0C4] shadow-md backdrop-blur-md">
+            <Trophy className="h-5 w-5" />
           </div>
-          <p className="font-fredoka mb-2 text-2xl font-bold text-[#0D266B]">
+          <p className="hero-title-glow font-fredoka mb-1.5 text-2xl font-bold text-white sm:text-4xl">
             See you at the celebration!
           </p>
-          <p className="mb-1 text-sm font-semibold text-[#0D266B]/70">With love and gratitude,</p>
-          <p className="font-fraunces text-3xl font-black text-[#E89B4C]">The Llames Family</p>
+          <p className="mb-0.5 text-xs font-semibold text-white/95 drop-shadow sm:text-base">
+            With love and gratitude,
+          </p>
+          <p className="hero-title-glow font-fraunces bg-gradient-to-r from-[#FCF0C4] via-[#FADAD1] to-[#CBE4F9] bg-clip-text text-2xl font-black text-transparent sm:text-4xl">
+            The Llames Family
+          </p>
         </div>
       </footer>
     </div>
