@@ -12,7 +12,14 @@ import {
   X,
   ChevronLeft,
   ChevronRight,
-  Send
+  Send,
+  Trophy,
+  Sparkles,
+  Cake,
+  Heart,
+  Star,
+  MapPin,
+  Ticket
 } from 'lucide-react';
 import { fetchWishes, submitWish } from '../utils/wishesApi';
 
@@ -68,122 +75,132 @@ function parseInviteSearch(search: string) {
 
 const LEVI_MILESTONES: MilestoneItem[] = [
   {
-    monthNumber: 1,
-    monthLabel: 'Month 1',
-    dateLabel: 'December 2025',
-    title: 'Welcome to the World!',
-    caption: 'Our little MVP arrived and stole everyone’s hearts from day one.',
-    image: '/assets/months/month-1.jpg',
-    accentBg: '#CBE4F9',
-    badgeColor: '#3888E8'
-  },
-  {
-    monthNumber: 2,
-    monthLabel: 'Month 2',
-    dateLabel: 'January 2026',
-    title: 'First Sweet Smiles',
-    caption: 'Bright eyes, sleepy stretches, and the sweetest morning grins.',
-    image: '/assets/months/month-2.jpg',
-    accentBg: '#D3EED8',
-    badgeColor: '#2E8540'
-  },
-  {
-    monthNumber: 3,
-    monthLabel: 'Month 3',
-    dateLabel: 'February 2026',
-    title: 'Tummy Time Champ',
-    caption: 'Holding his head up high and discovering the world around him.',
-    image: '/assets/months/month-3.jpg',
-    accentBg: '#FADAD1',
-    badgeColor: '#C7654C'
-  },
-  {
-    monthNumber: 4,
-    monthLabel: 'Month 4',
-    dateLabel: 'March 2026',
-    title: 'Giggles & Coos',
-    caption: 'Finding his voice and filling the whole house with belly laughs.',
-    image: '/assets/months/month-4.jpg',
+    monthNumber: 12,
+    monthLabel: 'Month 12',
+    dateLabel: 'November 2024',
+    title: 'Almost ONE!',
+    caption: "One whole year of blessings, growth, and unforgettable memories. Let's look back at the journey!",
+    image: '/assets/months/twelve.JPG',
     accentBg: '#FCF0C4',
     badgeColor: '#B88214'
-  },
-  {
-    monthNumber: 5,
-    monthLabel: 'Month 5',
-    dateLabel: 'April 2026',
-    title: 'Rolling Star',
-    caption: 'Mastering rolls across the playmat and grabbing his favorite toys.',
-    image: '/assets/months/month-5.jpg',
-    accentBg: '#CBE4F9',
-    badgeColor: '#3888E8'
-  },
-  {
-    monthNumber: 6,
-    monthLabel: 'Month 6',
-    dateLabel: 'May 2026',
-    title: 'Halfway to One!',
-    caption: 'Six months of pure joy, sitting up tall, and tasting first bites.',
-    image: '/assets/months/month-6.jpg',
-    accentBg: '#D3EED8',
-    badgeColor: '#2E8540'
-  },
-  {
-    monthNumber: 7,
-    monthLabel: 'Month 7',
-    dateLabel: 'June 2026',
-    title: 'Curious Explorer',
-    caption: 'Reaching for everything in sight with endless curiosity.',
-    image: '/assets/months/month-7.jpg',
-    accentBg: '#FADAD1',
-    badgeColor: '#C7654C'
-  },
-  {
-    monthNumber: 8,
-    monthLabel: 'Month 8',
-    dateLabel: 'July 2026',
-    title: 'On the Move',
-    caption: 'Crawling fast and keeping Mommy and Daddy on their toes!',
-    image: '/assets/months/month-8.jpg',
-    accentBg: '#FCF0C4',
-    badgeColor: '#B88214'
-  },
-  {
-    monthNumber: 9,
-    monthLabel: 'Month 9',
-    dateLabel: 'August 2026',
-    title: 'Standing Tall',
-    caption: 'Pulling himself up and waving hello to everyone he meets.',
-    image: '/assets/months/month-9.jpg',
-    accentBg: '#CBE4F9',
-    badgeColor: '#3888E8'
-  },
-  {
-    monthNumber: 10,
-    monthLabel: 'Month 10',
-    dateLabel: 'September 2026',
-    title: 'Clapping & Cheering',
-    caption: 'Clapping his hands to music and showing off his playful personality.',
-    image: '/assets/months/month-10.jpg',
-    accentBg: '#D3EED8',
-    badgeColor: '#2E8540'
   },
   {
     monthNumber: 11,
     monthLabel: 'Month 11',
-    dateLabel: 'October 2026',
+    dateLabel: 'October 2024',
     title: 'First Little Steps',
-    caption: 'Cruising around the living room and getting ready for kickoff!',
-    image: '/assets/months/month-11.jpg',
+    caption: 'Taking those brave first steps toward his big birthday celebration!',
+    image: '/assets/months/eleven.jpg',
     accentBg: '#FADAD1',
     badgeColor: '#C7654C'
   },
   {
-    monthNumber: 12,
-    monthLabel: 'Month 12',
-    dateLabel: 'November 2026',
-    title: 'Almost ONE!',
-    caption: 'One whole year of blessings, growth, and unforgettable memories.',
-    image: '/assets/months/month-12.jpg',
+    monthNumber: 10,
+    monthLabel: 'Month 10',
+    dateLabel: 'September 2024',
+    title: 'Clapping & Cheering',
+    caption: 'Cruising around the living room and getting ready for kickoff!',
+    image: '/assets/months/ten.jpg',
+    accentBg: '#D3EED8',
+    badgeColor: '#2E8540'
+  },
+  {
+    monthNumber: 9,
+    monthLabel: 'Month 9',
+    dateLabel: 'August 2024',
+    title: 'Standing Tall',
+    caption: 'Clapping his hands to music and showing off his playful personality.',
+    image: '/assets/months/nine.jpg',
+    accentBg: '#CBE4F9',
+    badgeColor: '#3888E8'
+  },
+  {
+    monthNumber: 8,
+    monthLabel: 'Month 8',
+    dateLabel: 'July 2024',
+    title: 'On the Move',
+    caption: 'Pulling himself up and waving hello to everyone he meets.',
+    image: '/assets/months/eigth.jpg',
+    accentBg: '#FCF0C4',
+    badgeColor: '#B88214'
+  },
+  {
+    monthNumber: 7,
+    monthLabel: 'Month 7',
+    dateLabel: 'June 2024',
+    title: 'Adventure Time',
+    caption: 'Crawling fast and keeping Mommy and Daddy on their toes!',
+    image: '/assets/months/seven.jpg',
+    accentBg: '#FADAD1',
+    badgeColor: '#C7654C'
+  },
+  {
+    monthNumber: 6,
+    monthLabel: 'Month 6',
+    dateLabel: 'May 2024',
+    title: 'Curious Explorer',
+    caption: 'Reaching for everything in sight with endless curiosity.',
+    image: '/assets/months/six.jpg',
+    accentBg: '#D3EED8',
+    badgeColor: '#2E8540'
+  },
+  {
+    monthNumber: 5,
+    monthLabel: 'Month 5',
+    dateLabel: 'April 2024',
+    title: 'Halfway Milestone',
+    caption: 'Five months of pure joy, sitting up tall, and tasting first bites.',
+    image: '/assets/months/five.jpg',
+    accentBg: '#CBE4F9',
+    badgeColor: '#3888E8'
+  },
+  {
+    monthNumber: 4,
+    monthLabel: 'Month 4',
+    dateLabel: 'March 2024',
+    title: 'Rolling Star',
+    caption: 'Mastering rolls across the playmat and grabbing his favorite toys.',
+    image: '/assets/months/four.jpg',
+    accentBg: '#FCF0C4',
+    badgeColor: '#B88214'
+  },
+  {
+    monthNumber: 3,
+    monthLabel: 'Month 3',
+    dateLabel: 'February 2024',
+    title: 'Giggles & Coos',
+    caption: 'Finding his voice and filling the whole house with belly laughs.',
+    image: '/assets/months/three.jpg',
+    accentBg: '#FADAD1',
+    badgeColor: '#C7654C'
+  },
+  {
+    monthNumber: 2,
+    monthLabel: 'Month 2',
+    dateLabel: 'January 2024',
+    title: 'Growing Strong',
+    caption: 'Holding his head up high and discovering the world around him.',
+    image: '/assets/months/two.jpg',
+    accentBg: '#D3EED8',
+    badgeColor: '#2E8540'
+  },
+  {
+    monthNumber: 1,
+    monthLabel: 'Month 1',
+    dateLabel: 'December 2023',
+    title: 'First Sweet Smiles',
+    caption: 'Bright eyes, sleepy stretches, and the sweetest morning grins.',
+    image: '/assets/months/one.jpg',
+    accentBg: '#CBE4F9',
+    badgeColor: '#3888E8'
+  },
+  {
+    monthNumber: 0,
+    monthLabel: 'Month 0',
+    dateLabel: 'November 2023',
+    title: 'Where It All Began',
+    caption: "Our little MVP arrived and stole everyone's hearts from day one.",
+    image: '/assets/months/zero.jpg',
     accentBg: '#FCF0C4',
     badgeColor: '#B88214'
   }
@@ -203,7 +220,7 @@ function formatNameWithTitle(name: string, type: InviteType): string {
   return cleanName;
 }
 
-function PastelSportsPattern({ opacity = 0.14 }) {
+function PastelSportsPattern({ opacity = 0.16 }) {
   return (
     <svg
       className="pointer-events-none absolute inset-0 h-full w-full"
@@ -211,8 +228,9 @@ function PastelSportsPattern({ opacity = 0.14 }) {
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <pattern id="inviteSportsTile" width="140" height="140" patternUnits="userSpaceOnUse">
-          <g transform="translate(26, 26)" stroke="#5B9BD5" strokeWidth="1.6" fill="none">
+        <pattern id="inviteSportsTile" width="180" height="180" patternUnits="userSpaceOnUse">
+          {/* Pastel Soccer Ball */}
+          <g transform="translate(32, 32)" stroke="#5B9BD5" strokeWidth="1.7" fill="none">
             <circle cx="0" cy="0" r="14" />
             <polygon points="0,-6 6,-2 4,5 -4,5 -6,-2" />
             <line x1="0" y1="-6" x2="0" y2="-14" />
@@ -221,17 +239,52 @@ function PastelSportsPattern({ opacity = 0.14 }) {
             <line x1="-4" y1="5" x2="-9" y2="11" />
             <line x1="-6" y1="-2" x2="-13" y2="-4" />
           </g>
-          <g transform="translate(98, 32)" stroke="#E69A73" strokeWidth="1.6" fill="none">
+          {/* Pastel Basketball */}
+          <g transform="translate(128, 38)" stroke="#E69A73" strokeWidth="1.7" fill="none">
             <circle cx="0" cy="0" r="13" />
             <line x1="-13" y1="0" x2="13" y2="0" />
             <line x1="0" y1="-13" x2="0" y2="13" />
             <path d="M-9,-9 Q0,0 -9,9" />
             <path d="M9,-9 Q0,0 9,9" />
           </g>
+          {/* Playful Pennant Flag */}
+          <g transform="translate(42, 125)" stroke="#62B58F" strokeWidth="1.7" fill="none">
+            <line x1="-8" y1="-12" x2="-8" y2="14" strokeLinecap="round" />
+            <polygon points="-8,-11 14,-4 -8,3" strokeLinejoin="round" />
+          </g>
+          {/* Baby Star & Confetti Dots */}
+          <g transform="translate(132, 128)" stroke="#D9A026" strokeWidth="1.6" fill="none">
+            <polygon
+              points="0,-10 3,-3 10,-3 4,2 6,9 0,5 -6,9 -4,2 -10,-3 -3,-3"
+              strokeLinejoin="round"
+            />
+          </g>
+          <circle cx="84" cy="84" r="2.5" fill="#9AC5F4" />
+          <circle cx="165" cy="92" r="2" fill="#F4B6A6" />
+          <circle cx="18" cy="88" r="2" fill="#F2D16B" />
         </pattern>
       </defs>
       <rect width="100%" height="100%" fill="url(#inviteSportsTile)" />
     </svg>
+  );
+}
+
+function WaveDivider({ fill = '#EAF6E5', flip = false }: { fill?: string; flip?: boolean }) {
+  return (
+    <div className={`w-full overflow-hidden leading-none ${flip ? 'rotate-180' : ''}`}>
+      <svg
+        viewBox="0 0 1440 56"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="h-8 w-full sm:h-12"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M0 28C120 56 240 0 360 28C480 56 600 0 720 28C840 56 960 0 1080 28C1200 56 1320 0 1440 28V56H0V28Z"
+          fill={fill}
+        />
+      </svg>
+    </div>
   );
 }
 
@@ -242,6 +295,7 @@ export default function InvitationPage() {
   const [inviteType, setInviteType] = useState<InviteType>(initialParsed.inviteType);
   const [reservedSeats, setReservedSeats] = useState<number>(initialParsed.seats);
   const [copiedAddress, setCopiedAddress] = useState(false);
+  const [copiedSwatch, setCopiedSwatch] = useState<string | null>(null);
   const [selectedMonthIndex, setSelectedMonthIndex] = useState<number | null>(null);
   const [activeSlideIndex, setActiveSlideIndex] = useState<number>(0);
   const galleryRef = useRef<HTMLDivElement | null>(null);
@@ -252,6 +306,7 @@ export default function InvitationPage() {
   );
   const [messageInput, setMessageInput] = useState('');
   const [wishSubmitted, setWishSubmitted] = useState(false);
+  const [isSubmittingWish, setIsSubmittingWish] = useState(false);
   const [wishes, setWishes] = useState<GuestWish[]>([]);
 
   const [timeLeft, setTimeLeft] = useState({
@@ -356,7 +411,8 @@ export default function InvitationPage() {
   const activeMilestone = selectedMonthIndex !== null ? LEVI_MILESTONES[selectedMonthIndex] : null;
 
   const venueAddress = 'Kenny Rogers Roasters, Shaw Boulevard, Pasig City, Metro Manila';
-  const googleMapsUrl = 'https://www.google.com/maps/search/?api=1&query=Kenny+Rogers+Roasters+Shaw+Blvd+Pasig';
+  const googleMapsUrl =
+    'https://www.google.com/maps/search/?api=1&query=Kenny+Rogers+Roasters+Shaw+Blvd+Pasig';
 
   const googleCalendarUrl = (() => {
     const params = new URLSearchParams({
@@ -378,10 +434,18 @@ export default function InvitationPage() {
     setTimeout(() => setCopiedAddress(false), 2500);
   };
 
+  const handleCopySwatch = (hex: string) => {
+    navigator.clipboard?.writeText(hex);
+    setCopiedSwatch(hex);
+    setTimeout(() => setCopiedSwatch(null), 1800);
+  };
+
   const handleWishSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const trimmedMessage = messageInput.trim();
-    if (!trimmedMessage) return;
+    if (!trimmedMessage || isSubmittingWish) return;
+
+    setIsSubmittingWish(true);
 
     const rawName = senderInput.trim() || guestName || 'Guest';
     const finalSender =
@@ -398,7 +462,6 @@ export default function InvitationPage() {
 
     const accentBg = CARD_PASTELS[wishes.length % CARD_PASTELS.length];
 
-    // Submit to API
     const savedWish = await submitWish({
       senderName: finalSender,
       roleLabel,
@@ -406,8 +469,9 @@ export default function InvitationPage() {
       accentBg
     });
 
+    setIsSubmittingWish(false);
+
     if (savedWish) {
-      // Add to local state
       setWishes([savedWish, ...wishes]);
       setMessageInput('');
       setWishSubmitted(true);
@@ -419,23 +483,36 @@ export default function InvitationPage() {
 
   const isGodparent = inviteType === 'ninong' || inviteType === 'ninang';
   const seatLabelFull =
-    reservedSeats === 1
-      ? '1 Seat Reserved for You'
-      : `${reservedSeats} Seats Reserved for You`;
+    reservedSeats === 1 ? '1 VIP Seat Reserved' : `${reservedSeats} VIP Seats Reserved`;
 
   return (
     <div
-      className="min-h-screen w-full overflow-x-hidden bg-gradient-to-b from-[#E6F6E2] via-[#EAF7E6] to-[#DCF0E8] text-[#0D266B]"
+      className="min-h-screen w-full overflow-x-hidden bg-[#F5FBF3] text-[#0D266B]"
       style={{ fontFamily: "'Plus Jakarta Sans', sans-serif" }}
     >
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
         .font-fraunces { font-family: 'Fraunces', Georgia, serif; }
         .font-fredoka { font-family: 'Fredoka', sans-serif; }
+
         .cream-card {
-          background-color: #FAF6EE;
-          background-image: radial-gradient(#E3DAC6 0.8px, transparent 0.8px), radial-gradient(#EAE2D0 0.8px, #FAF6EE 0.8px);
+          background-color: #FFFDF8;
+          background-image: radial-gradient(#E6DEC8 0.9px, transparent 0.9px);
+          background-size: 18px 18px;
+        }
+
+        .sticker-shadow-blue {
+          box-shadow: 0 10px 0 #CBE4F9, 0 18px 30px -8px rgba(13, 38, 107, 0.14);
+        }
+        .sticker-shadow-peach {
+          box-shadow: 0 10px 0 #FADAD1, 0 18px 30px -8px rgba(13, 38, 107, 0.14);
+        }
+        .sticker-shadow-mint {
+          box-shadow: 0 10px 0 #D3EED8, 0 18px 30px -8px rgba(13, 38, 107, 0.14);
+        }
+        .sticker-shadow-butter {
+          box-shadow: 0 10px 0 #FCF0C4, 0 18px 30px -8px rgba(13, 38, 107, 0.14);
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -450,8 +527,15 @@ export default function InvitationPage() {
           from { opacity: 0; transform: translateY(18px); }
           to { opacity: 1; transform: translateY(0); }
         }
+        @keyframes floatSlow {
+          0%, 100% { transform: translateY(0px) rotate(-3deg); }
+          50% { transform: translateY(-7px) rotate(3deg); }
+        }
         .animate-fade-up {
-          animation: fadeUp 0.8s ease-out both;
+          animation: fadeUp 0.75s ease-out both;
+        }
+        .animate-float {
+          animation: floatSlow 4.5s ease-in-out infinite;
         }
         .delay-100 { animation-delay: 0.1s; }
         .delay-200 { animation-delay: 0.2s; }
@@ -459,181 +543,216 @@ export default function InvitationPage() {
       `}</style>
 
       {/* HERO SECTION */}
-      <section className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-16">
+      <section className="relative flex min-h-screen flex-col justify-between overflow-hidden px-4 pt-12 pb-6">
         <div
           className="absolute inset-0 scale-105 bg-cover bg-center"
           style={{ backgroundImage: 'url(/assets/hero-bg.jpg)' }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#091D54]/60 via-[#1D5EA8]/45 to-[#0D266B]/65 backdrop-blur-[1px]" />
+        {/* Soft dreamy gradient overlay so pastel accents glow */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#091D54]/70 via-[#15428A]/55 to-[#0D266B]/80 backdrop-blur-[2px]" />
 
-        <div className="relative z-10 mx-auto max-w-6xl text-center w-full">
-          {/* Personalized Greeting - Above everything, bigger, no border */}
-          <div className="animate-fade-up mb-3">
-            <p className="text-2xl font-bold text-white drop-shadow-lg sm:text-3xl md:text-4xl">
+        {/* Subtle pastel bokeh orbs */}
+        <div className="pointer-events-none absolute top-16 -left-16 h-64 w-64 rounded-full bg-[#CBE4F9]/20 blur-3xl" />
+        <div className="pointer-events-none absolute right-0 bottom-24 h-72 w-72 rounded-full bg-[#FADAD1]/20 blur-3xl" />
+
+        <div className="relative z-10 mx-auto my-auto w-full max-w-6xl">
+          {/* Top Guest Pass & Greeting Header */}
+          <div className="animate-fade-up mb-8 flex flex-col items-center text-center">
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/15 px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#FCF0C4] uppercase shadow-lg backdrop-blur-md">
+              <Ticket className="h-3.5 w-3.5 text-[#FCF0C4]" />
+              <span>{seatLabelFull}</span>
+            </div>
+
+            <p className="font-fredoka text-2xl font-semibold text-white drop-shadow-md sm:text-4xl">
               Hi{inviteType === 'ninong' && ', Ninong'}
-              {inviteType === 'ninang' && ', Ninang'} {guestName}!
+              {inviteType === 'ninang' && ', Ninang'}{' '}
+              <span className="text-[#FCF0C4]">{guestName}</span>!
+            </p>
+            <p className="mt-1.5 text-sm font-semibold tracking-wide text-white/85 sm:text-base">
+              You’re drafted to Team Levi! Join us as we celebrate
             </p>
           </div>
 
-          {/* Reserved Seat Pill */}
-          <div className="animate-fade-up mb-8 flex justify-center">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D3EED8]/60 bg-[#D3EED8]/20 px-4 py-2 text-xs font-extrabold tracking-wide text-[#D3EED8] uppercase backdrop-blur-md sm:text-sm">
-              <span>{seatLabelFull}</span>
-            </div>
-          </div>
+          {/* Main Hero Split Card */}
+          <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+            {/* Left Side: Celebrant Jersey-Style Title */}
+            <div className="animate-fade-up delay-100 flex flex-col items-center text-center lg:col-span-7 lg:items-start lg:text-left">
+              <div className="mb-4 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-[#FCF0C4] px-3.5 py-1 text-[11px] font-black tracking-widest text-[#8A5A00] uppercase shadow">
+                  <Trophy className="h-3.5 w-3.5 text-[#D98218]" />
+                  Rookie of the Year • #01
+                </span>
+                <span className="inline-flex items-center gap-1 rounded-full border border-white/30 bg-white/15 px-3.5 py-1 text-[11px] font-extrabold tracking-widest text-[#D3EED8] uppercase backdrop-blur-md">
+                  1st Birthday & Christening
+                </span>
+              </div>
 
-          {/* Main Headline - Centered */}
-          <h1 className="animate-fade-up delay-100 mb-5 text-xl font-bold tracking-wide text-white/95 drop-shadow sm:text-2xl md:text-3xl">
-            Join us as we celebrate
-          </h1>
-
-          {/* Celebrant Name - No bubble */}
-          <div className="animate-fade-up delay-200 mb-8 lg:hidden">
-            <span className="mb-3 inline-block rounded-full bg-[#FCF0C4]/20 px-3 py-0.5 text-[11px] font-extrabold tracking-widest text-[#FCF0C4] uppercase">
-              1st Birthday & Christening
-            </span>
-            <h2 className="font-fredoka text-4xl leading-none font-bold tracking-tight text-white drop-shadow-lg sm:text-6xl md:text-7xl">
-              LEVI
-              <span className="mt-1 block bg-gradient-to-r from-[#FCF0C4] via-[#FADAD1] to-[#CBE4F9] bg-clip-text text-transparent">
-                AMSTHRVEN
-              </span>
-            </h2>
-          </div>
-
-          {/* Main Content Grid - Two columns on desktop */}
-          <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
-            {/* Left Side - Name (desktop only) */}
-            <div className="hidden lg:block">
-              <span className="mb-3 inline-block rounded-full bg-[#FCF0C4]/20 px-3 py-0.5 text-[11px] font-extrabold tracking-widest text-[#FCF0C4] uppercase">
-                1st Birthday & Christening
-              </span>
-              <h2 className="font-fredoka text-4xl leading-none font-bold tracking-tight text-white drop-shadow-lg sm:text-6xl md:text-7xl lg:text-left">
+              <h1 className="font-fredoka text-6xl leading-[0.95] font-bold tracking-tight text-white drop-shadow-xl sm:text-7xl xl:text-8xl">
                 LEVI
                 <span className="mt-1 block bg-gradient-to-r from-[#FCF0C4] via-[#FADAD1] to-[#CBE4F9] bg-clip-text text-transparent">
                   AMSTHRVEN
                 </span>
-              </h2>
+              </h1>
+
+              {/* Action Buttons */}
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3 lg:justify-start">
+                <a
+                  href={googleCalendarUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 rounded-full bg-[#FCF0C4] px-6 py-3.5 text-sm font-black text-[#0D266B] shadow-[0_6px_0_#E5C66B] transition-all hover:-translate-y-0.5 active:translate-y-0.5"
+                >
+                  <CalendarPlus className="h-4 w-4 text-[#C77324]" />
+                  <span>Save the Date</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#0D266B]/60" />
+                </a>
+
+                <a
+                  href="#venue-section"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-white/40 bg-white/15 px-5 py-3 text-sm font-extrabold text-white backdrop-blur-md transition hover:bg-white/25"
+                >
+                  <MapPin className="h-4 w-4 text-[#CBE4F9]" />
+                  <span>View Venue</span>
+                </a>
+              </div>
             </div>
 
-            {/* Right Side - Event Details */}
-            <div className="space-y-6">
-              {/* Event Date & Time Pills */}
-              <div className="animate-fade-up delay-300 flex flex-col lg:flex-row gap-4">
-                <div className="flex items-center gap-3.5 rounded-2xl border border-white/35 bg-white/15 px-5 py-3 text-left shadow-xl backdrop-blur-md flex-1">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow">
-                    <Calendar className="h-5 w-5 text-[#3888E8]" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-extrabold tracking-wider text-white/75 uppercase">Date</p>
-                    <p className="text-sm font-black text-white sm:text-base">Dec. 12, 2026</p>
-                    <p className="text-xs font-semibold text-white/85">Saturday</p>
-                  </div>
+            {/* Right Side: Game Day Ticket & Live Countdown */}
+            <div className="animate-fade-up delay-200 lg:col-span-5">
+              <div className="rounded-[2rem] border-2 border-white/30 bg-white/15 p-5 shadow-2xl backdrop-blur-md sm:p-6">
+                <div className="mb-4 flex items-center justify-between border-b border-dashed border-white/30 pb-3">
+                  <span className="text-[11px] font-black tracking-widest text-[#FCF0C4] uppercase">
+                    Game Day Pass
+                  </span>
+                  <span className="rounded-full bg-[#D3EED8]/25 px-2.5 py-0.5 text-[10px] font-extrabold text-[#D3EED8] uppercase">
+                    Pastel Paradise
+                  </span>
                 </div>
 
-                <div className="flex items-center gap-3.5 rounded-2xl border border-white/35 bg-white/15 px-5 py-3 text-left shadow-xl backdrop-blur-md flex-1">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-full bg-white shadow">
-                    <Clock className="h-5 w-5 text-[#E89B4C]" />
-                  </div>
-                  <div>
-                    <p className="text-[11px] font-extrabold tracking-wider text-white/75 uppercase">Time</p>
-                    <p className="text-sm font-black text-white sm:text-base">1:00 PM</p>
-                    <p className="text-xs font-semibold text-white/85">onwards</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Live Countdown Strip */}
-              <div className="animate-fade-up delay-300 rounded-2xl border border-white/25 bg-[#091D54]/45 px-4 py-3.5 backdrop-blur-md">
-                <p className="mb-2 text-[11px] font-extrabold tracking-widest text-[#CBE4F9] uppercase">
-                  Countdown to Kickoff
-                </p>
-                <div className="grid grid-cols-4 gap-2 text-white">
-                  {[
-                    { label: 'Days', value: timeLeft.days },
-                    { label: 'Hours', value: timeLeft.hours },
-                    { label: 'Mins', value: timeLeft.minutes },
-                    { label: 'Secs', value: timeLeft.seconds }
-                  ].map((unit) => (
-                    <div key={unit.label} className="rounded-xl bg-white/10 py-2">
-                      <p className="font-fraunces text-xl font-black sm:text-2xl">
-                        {String(unit.value).padStart(2, '0')}
-                      </p>
-                      <p className="text-[10px] font-bold tracking-wider text-white/75 uppercase">
-                        {unit.label}
-                      </p>
+                {/* Date & Time Blocks */}
+                <div className="mb-4 grid grid-cols-2 gap-3">
+                  <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-left shadow-md">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#CBE4F9]">
+                      <Calendar className="h-5 w-5 text-[#2563EB]" />
                     </div>
-                  ))}
+                    <div>
+                      <p className="text-[10px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
+                        Date
+                      </p>
+                      <p className="text-sm font-black text-[#0D266B]">Dec 12, 2026</p>
+                      <p className="text-[11px] font-bold text-[#3888E8]">Saturday</p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 rounded-2xl bg-white/95 p-3.5 text-left shadow-md">
+                    <div className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-xl bg-[#FADAD1]">
+                      <Clock className="h-5 w-5 text-[#D96B43]" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
+                        Kickoff
+                      </p>
+                      <p className="text-sm font-black text-[#0D266B]">1:00 PM</p>
+                      <p className="text-[11px] font-bold text-[#D96B43]">Onwards</p>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Live Countdown Strip */}
+                <div className="rounded-2xl bg-[#091D54]/55 p-4 text-center">
+                  <p className="mb-2.5 text-[10px] font-extrabold tracking-widest text-[#CBE4F9] uppercase">
+                    Countdown to Kickoff
+                  </p>
+                  <div className="grid grid-cols-4 gap-2">
+                    {[
+                      { label: 'Days', value: timeLeft.days, bg: 'bg-[#CBE4F9]/20 text-[#CBE4F9]' },
+                      { label: 'Hours', value: timeLeft.hours, bg: 'bg-[#D3EED8]/20 text-[#D3EED8]' },
+                      { label: 'Mins', value: timeLeft.minutes, bg: 'bg-[#FADAD1]/20 text-[#FADAD1]' },
+                      { label: 'Secs', value: timeLeft.seconds, bg: 'bg-[#FCF0C4]/20 text-[#FCF0C4]' }
+                    ].map((unit) => (
+                      <div key={unit.label} className={`rounded-xl py-2.5 ${unit.bg}`}>
+                        <p className="font-fredoka text-2xl font-bold text-white sm:text-3xl">
+                          {String(unit.value).padStart(2, '0')}
+                        </p>
+                        <p className="text-[10px] font-extrabold tracking-wider uppercase opacity-90">
+                          {unit.label}
+                        </p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Add to Google Calendar CTA */}
-          <div className="animate-fade-up delay-300 mt-8">
-            <a
-              href={googleCalendarUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-extrabold text-[#0D266B] shadow-xl transition-transform hover:scale-105 active:scale-95"
-            >
-              <CalendarPlus className="h-4 w-4 text-[#3888E8]" />
-              <span>Add to Google Calendar</span>
-              <ExternalLink className="h-3.5 w-3.5 text-[#0D266B]/60" />
-            </a>
-          </div>
-
-          {/* Scroll Indicator */}
-          <div className="mt-10 flex justify-center">
-            <a
-              href="#whats-in-store"
-              aria-label="Scroll to invitation details"
-              className="flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
-            >
-              <ChevronDown className="h-5 w-5" />
-            </a>
-          </div>
+        {/* Scroll Indicator */}
+        <div className="relative z-10 mt-8 flex justify-center">
+          <a
+            href="#whats-in-store"
+            aria-label="Scroll to invitation details"
+            className="flex h-10 w-10 animate-bounce items-center justify-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur-sm transition hover:bg-white/25"
+          >
+            <ChevronDown className="h-5 w-5" />
+          </a>
         </div>
       </section>
 
       {/* WHAT TO EXPECT SECTION */}
       <section
         id="whats-in-store"
-        className="relative overflow-hidden bg-gradient-to-b from-[#DCF0E8] to-[#EAF6E5] px-4 py-20"
+        className="relative overflow-hidden bg-gradient-to-b from-[#E5F6E8] via-[#EFF9F0] to-[#F5FBF3] px-4 py-20"
       >
-        <PastelSportsPattern opacity={0.12} />
+        <PastelSportsPattern opacity={0.14} />
 
         <div className="relative z-10 mx-auto max-w-5xl">
           <div className="mb-12 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#FADFD5] to-[#FCF0C4] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#C77324] uppercase shadow-sm">
-              What's in Store
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#FCF0C4] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#9C6514] uppercase shadow-sm">
+              <Sparkles className="h-3.5 w-3.5 text-[#E89B4C]" />
+              Game Plan
             </span>
-            <h2 className="font-fraunces mb-2 text-3xl font-black text-[#0D266B] sm:text-5xl">
-              A Day Full of Joy & Celebration
+            <h2 className="font-fredoka text-3xl font-bold text-[#0D266B] sm:text-5xl">
+              A Day Full of Joy & Play
             </h2>
           </div>
 
-          <div className="grid grid-cols-3 gap-3 md:gap-6">
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
             {/* Card 1 */}
-            <div className="rounded-2xl border-2 border-[#3888E8]/25 bg-white/95 p-4 text-center shadow-lg transition-transform hover:-translate-y-1 md:rounded-3xl md:p-7">
-              <h3 className="mb-1 text-xs font-black text-[#0D266B] md:mb-2 md:text-lg">Christening Ceremony</h3>
-              <p className="text-[10px] leading-snug text-[#0D266B]/75 md:text-sm md:leading-relaxed">
+            <div className="sticker-shadow-blue rounded-[2rem] border-2 border-[#CBE4F9] bg-white p-7 text-center transition-transform hover:-translate-y-1.5">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#CBE4F9] text-[#2563EB] shadow-inner">
+                <Heart className="h-7 w-7 fill-[#2563EB]/20" />
+              </div>
+              <h3 className="font-fredoka mb-2 text-xl font-bold text-[#0D266B]">
+                Christening Blessing
+              </h3>
+              <p className="text-sm leading-relaxed text-[#0D266B]/75">
                 A sacred blessing as Levi begins his spiritual journey surrounded by family and godparents.
               </p>
             </div>
 
             {/* Card 2 */}
-            <div className="rounded-2xl border-2 border-[#E89B4C]/25 bg-white/95 p-4 text-center shadow-lg transition-transform hover:-translate-y-1 md:rounded-3xl md:p-7">
-              <h3 className="mb-1 text-xs font-black text-[#0D266B] md:mb-2 md:text-lg">Fun & Games</h3>
-              <p className="text-[10px] leading-snug text-[#0D266B]/75 md:text-sm md:leading-relaxed">
-                Sports-themed activities, photo opportunities, and cheerful moments for kids and adults alike.
+            <div className="sticker-shadow-peach rounded-[2rem] border-2 border-[#FADAD1] bg-white p-7 text-center transition-transform hover:-translate-y-1.5">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#FADAD1] text-[#D96B43] shadow-inner">
+                <Trophy className="h-7 w-7" />
+              </div>
+              <h3 className="font-fredoka mb-2 text-xl font-bold text-[#0D266B]">
+                All-Star Playtime
+              </h3>
+              <p className="text-sm leading-relaxed text-[#0D266B]/75">
+                Sports-themed games, photo booths, and cheerful play moments for little rookies and adults alike.
               </p>
             </div>
 
             {/* Card 3 */}
-            <div className="rounded-2xl border-2 border-[#74B488]/30 bg-white/95 p-4 text-center shadow-lg transition-transform hover:-translate-y-1 md:rounded-3xl md:p-7">
-              <h3 className="mb-1 text-xs font-black text-[#0D266B] md:mb-2 md:text-lg">Delicious Treats</h3>
-              <p className="text-[10px] leading-snug text-[#0D266B]/75 md:text-sm md:leading-relaxed">
-                Hearty meals, Levi's first birthday cake smash, and sweet take-home surprises.
+            <div className="sticker-shadow-mint rounded-[2rem] border-2 border-[#D3EED8] bg-white p-7 text-center transition-transform hover:-translate-y-1.5">
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#D3EED8] text-[#2E8540] shadow-inner">
+                <Cake className="h-7 w-7" />
+              </div>
+              <h3 className="font-fredoka mb-2 text-xl font-bold text-[#0D266B]">
+                Victory Treats
+              </h3>
+              <p className="text-sm leading-relaxed text-[#0D266B]/75">
+                Hearty meals, Levi’s first birthday cake smash, and sweet take-home party favors.
               </p>
             </div>
           </div>
@@ -641,31 +760,31 @@ export default function InvitationPage() {
       </section>
 
       {/* LEVI'S FIRST YEAR MILESTONE CAROUSEL GALLERY */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF6E5] via-[#F4FAF1] to-[#EAF6E5] px-4 py-20">
-        <PastelSportsPattern opacity={0.11} />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5FBF3] via-[#EEF7FC] to-[#F5FBF3] px-4 py-20">
+        <PastelSportsPattern opacity={0.12} />
 
         <div className="relative z-10 mx-auto max-w-6xl">
           {/* Header */}
           <div className="mb-10 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#CBE4F9] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#3888E8] uppercase shadow-sm">
-              12 Months of Memories
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#CBE4F9] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#2563EB] uppercase shadow-sm">
+              <Star className="h-3.5 w-3.5 fill-[#2563EB]" />
+              Rookie Season Highlights
             </span>
-            <h2 className="font-fraunces mb-3 text-3xl font-black text-[#0D266B] sm:text-5xl">
-              Levi's First Year Gallery
+            <h2 className="font-fredoka mb-3 text-3xl font-bold text-[#0D266B] sm:text-5xl">
+              12 Months of Little Wins
             </h2>
             <p className="mx-auto max-w-xl text-sm font-medium text-[#0D266B]/75 sm:text-base">
-              Use the arrows to browse Month 1 to Month 12, or tap any card to read Levi's milestone story.
+              Starting with where we are now, swipe through Levi’s rookie year scrapbook!
             </p>
           </div>
 
           {/* Carousel Wrapper with Left & Right Arrows */}
           <div className="relative flex items-center">
-            {/* Left Arrow Button */}
             <button
               type="button"
               onClick={() => scrollGallery('left')}
               aria-label="Scroll gallery left"
-              className="absolute -left-2 z-20 hidden h-12 w-12 items-center justify-center rounded-full border-2 border-[#0D266B]/10 bg-white/95 text-[#0D266B] shadow-xl backdrop-blur-sm transition-all hover:scale-110 hover:bg-[#0D266B] hover:text-white active:scale-95 sm:flex lg:-left-5"
+              className="absolute -left-2 z-20 hidden h-12 w-12 items-center justify-center rounded-full border-2 border-[#CBE4F9] bg-white text-[#0D266B] shadow-xl transition-all hover:scale-110 hover:bg-[#0D266B] hover:text-white active:scale-95 sm:flex lg:-left-5"
             >
               <ChevronLeft className="h-6 w-6" />
             </button>
@@ -674,17 +793,17 @@ export default function InvitationPage() {
             <div
               ref={galleryRef}
               onScroll={handleGalleryScroll}
-              className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 py-4"
+              className="no-scrollbar flex w-full snap-x snap-mandatory gap-5 overflow-x-auto scroll-smooth px-2 py-5"
             >
               {LEVI_MILESTONES.map((item, idx) => (
                 <button
                   key={item.monthNumber}
                   type="button"
                   onClick={() => setSelectedMonthIndex(idx)}
-                  className="group cream-card flex w-[80%] flex-shrink-0 snap-start flex-col overflow-hidden rounded-3xl border-2 border-white bg-white text-left shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:shadow-2xl focus:ring-4 focus:ring-[#3888E8]/30 focus:outline-none sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
+                  className="group flex w-[80%] flex-shrink-0 snap-start flex-col overflow-hidden rounded-[2rem] border-4 border-white bg-white p-3 text-left shadow-[0_12px_28px_-8px_rgba(13,38,107,0.14)] transition-all duration-300 hover:-translate-y-2 hover:rotate-1 hover:shadow-2xl focus:ring-4 focus:ring-[#3888E8]/30 focus:outline-none sm:w-[calc(50%-10px)] lg:w-[calc(25%-15px)]"
                 >
-                  {/* Photo Frame */}
-                  <div className="relative aspect-[4/5] w-full overflow-hidden bg-[#EAF6E5]">
+                  {/* Polaroid Photo Frame */}
+                  <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#EAF6E5]">
                     <img
                       src={item.image}
                       alt={`${item.monthLabel} - ${item.title}`}
@@ -696,7 +815,7 @@ export default function InvitationPage() {
 
                     {/* Top-left Month Pill */}
                     <div
-                      className="absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-black tracking-wide shadow-md backdrop-blur-sm"
+                      className="absolute top-3 left-3 rounded-full px-3 py-1 text-xs font-black tracking-wide shadow-sm"
                       style={{
                         backgroundColor: item.accentBg,
                         color: item.badgeColor
@@ -705,21 +824,21 @@ export default function InvitationPage() {
                       {item.monthLabel}
                     </div>
 
-                    {/* Subtle Hover Prompt */}
-                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D266B]/70 via-[#0D266B]/20 to-transparent p-3 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                      <span className="inline-flex items-center gap-1 text-xs font-bold text-white">
-                        View Memory
+                    {/* Hover Prompt */}
+                    <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0D266B]/75 via-[#0D266B]/20 to-transparent p-3.5 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                      <span className="inline-flex items-center gap-1 text-xs font-extrabold text-white">
+                        Tap to view memory →
                       </span>
                     </div>
                   </div>
 
-                  {/* Card Caption Footer */}
-                  <div className="flex flex-1 flex-col justify-between p-4">
+                  {/* Polaroid Caption Footer */}
+                  <div className="flex flex-1 flex-col justify-between px-1.5 pt-3.5 pb-1">
                     <div>
-                      <p className="mb-1 text-[11px] font-extrabold tracking-wider text-[#0D266B]/55 uppercase">
+                      <p className="mb-0.5 text-[11px] font-extrabold tracking-wider text-[#0D266B]/50 uppercase">
                         {item.dateLabel}
                       </p>
-                      <h3 className="font-fraunces text-base leading-snug font-black text-[#0D266B] sm:text-lg">
+                      <h3 className="font-fredoka text-lg leading-snug font-bold text-[#0D266B]">
                         {item.title}
                       </h3>
                     </div>
@@ -728,19 +847,18 @@ export default function InvitationPage() {
               ))}
             </div>
 
-            {/* Right Arrow Button */}
             <button
               type="button"
               onClick={() => scrollGallery('right')}
               aria-label="Scroll gallery right"
-              className="absolute -right-2 z-20 hidden h-12 w-12 items-center justify-center rounded-full border-2 border-[#0D266B]/10 bg-white/95 text-[#0D266B] shadow-xl backdrop-blur-sm transition-all hover:scale-110 hover:bg-[#0D266B] hover:text-white active:scale-95 sm:flex lg:-right-5"
+              className="absolute -right-2 z-20 hidden h-12 w-12 items-center justify-center rounded-full border-2 border-[#CBE4F9] bg-white text-[#0D266B] shadow-xl transition-all hover:scale-110 hover:bg-[#0D266B] hover:text-white active:scale-95 sm:flex lg:-right-5"
             >
               <ChevronRight className="h-6 w-6" />
             </button>
           </div>
 
-          {/* Bottom Navigation Bar (Mobile Arrows + Month Indicator Dots) */}
-          <div className="mt-6 flex items-center justify-center gap-4">
+          {/* Bottom Navigation Bar */}
+          <div className="mt-5 flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => scrollGallery('left')}
@@ -759,8 +877,8 @@ export default function InvitationPage() {
                   aria-label={`Jump to ${m.monthLabel}`}
                   className={`h-2.5 rounded-full transition-all ${
                     activeSlideIndex === idx
-                      ? 'w-7 bg-[#0D266B]'
-                      : 'w-2.5 bg-[#0D266B]/25 hover:bg-[#0D266B]/50'
+                      ? 'w-7 bg-[#3888E8]'
+                      : 'w-2.5 bg-[#0D266B]/20 hover:bg-[#0D266B]/45'
                   }`}
                 />
               ))}
@@ -777,7 +895,7 @@ export default function InvitationPage() {
           </div>
         </div>
 
-        {/* LIGHTBOX MODAL WHEN A CARD IS CLICKED */}
+        {/* LIGHTBOX MODAL */}
         {activeMilestone && selectedMonthIndex !== null && (
           <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-[#091D54]/80 p-4 backdrop-blur-md"
@@ -787,14 +905,14 @@ export default function InvitationPage() {
             aria-label={`${activeMilestone.monthLabel} Milestone`}
           >
             <div
-              className="cream-card relative w-full max-w-2xl overflow-hidden rounded-3xl border-4 border-white shadow-2xl"
+              className="cream-card relative w-full max-w-2xl overflow-hidden rounded-[2rem] border-4 border-white shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button
                 type="button"
                 onClick={() => setSelectedMonthIndex(null)}
                 aria-label="Close gallery modal"
-                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-[#0D266B] shadow-lg transition hover:scale-105 hover:bg-white"
+                className="absolute top-4 right-4 z-20 flex h-10 w-10 items-center justify-center rounded-full bg-white/95 text-[#0D266B] shadow-lg transition hover:scale-105"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -828,7 +946,7 @@ export default function InvitationPage() {
                       </span>
                     </div>
 
-                    <h3 className="font-fraunces mb-3 text-2xl font-black text-[#0D266B] sm:text-3xl">
+                    <h3 className="font-fredoka mb-3 text-2xl font-bold text-[#0D266B] sm:text-3xl">
                       {activeMilestone.title}
                     </h3>
 
@@ -853,7 +971,7 @@ export default function InvitationPage() {
                     </button>
 
                     <span className="text-xs font-extrabold text-[#0D266B]/60">
-                      {activeMilestone.monthNumber} / {LEVI_MILESTONES.length}
+                      {selectedMonthIndex + 1} / {LEVI_MILESTONES.length}
                     </span>
 
                     <button
@@ -875,72 +993,106 @@ export default function InvitationPage() {
       </section>
 
       {/* DRESS CODE SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#F2F9EF] to-[#EAF6E5] px-4 py-20">
-        <PastelSportsPattern opacity={0.1} />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5FBF3] to-[#FFF9F2] px-4 py-20">
+        <PastelSportsPattern opacity={0.12} />
 
         <div className="relative z-10 mx-auto max-w-4xl">
           <div className="mb-10 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FADFD5] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#C77324] uppercase">
-              Dress to Impress
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#FADAD1] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#B84A2E] uppercase shadow-sm">
+              Team Colors
             </span>
-            <h2 className="font-fraunces mb-3 text-3xl font-black text-[#0D266B] sm:text-5xl">
-              Dress Code
+            <h2 className="font-fredoka mb-2 text-3xl font-bold text-[#0D266B] sm:text-5xl">
+              Dress Code: Pastel Paradise
             </h2>
-            <p className="text-lg font-extrabold text-[#E89B4C] sm:text-xl">Theme: Pastel Paradise</p>
-          </div>
-
-          <div className="mb-10 rounded-3xl border-2 border-[#E89B4C]/20 bg-white/90 p-7 text-center shadow-xl backdrop-blur-sm sm:p-8">
-            <p className="text-base leading-relaxed font-semibold text-[#0D266B] sm:text-lg">
-              Come dressed in your favorite soft pastel hues to match Levi's big day—think sky blues, minty greens, peachy pinks, and buttery yellows!
+            <p className="mx-auto max-w-xl text-sm font-medium text-[#0D266B]/75 sm:text-base">
+              Suit up in soft pastel shades—think sky blues, minty greens, peachy pinks, and buttery yellows!
             </p>
           </div>
 
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4">
             {[
-              { name: 'Pastel Blue', hex: '#CBE4F9', desc: 'Soft sky' },
-              { name: 'Soft Mint', hex: '#D3EED8', desc: 'Fresh & cool' },
-              { name: 'Peach Blush', hex: '#FADAD1', desc: 'Sweet & warm' },
-              { name: 'Butter Cream', hex: '#FCF0C4', desc: 'Sunny & bright' }
+              { name: 'Pastel Blue', hex: '#CBE4F9', desc: 'Soft sky', shadow: 'sticker-shadow-blue' },
+              { name: 'Soft Mint', hex: '#D3EED8', desc: 'Fresh & cool', shadow: 'sticker-shadow-mint' },
+              { name: 'Peach Blush', hex: '#FADAD1', desc: 'Sweet & warm', shadow: 'sticker-shadow-peach' },
+              { name: 'Butter Cream', hex: '#FCF0C4', desc: 'Sunny & bright', shadow: 'sticker-shadow-butter' }
             ].map((swatch) => (
-              <div
+              <button
                 key={swatch.name}
-                className="rounded-2xl border border-[#0D266B]/10 bg-white/80 p-3 text-center shadow-md transition-transform hover:-translate-y-1"
+                type="button"
+                onClick={() => handleCopySwatch(swatch.hex)}
+                className={`${swatch.shadow} group rounded-[1.75rem] border-2 border-white bg-white p-3.5 text-center transition-transform hover:-translate-y-1.5`}
               >
                 <div
-                  className="mx-auto mb-3 h-28 w-full rounded-xl border-2 border-white shadow-inner"
+                  className="relative mx-auto mb-3 flex h-28 w-full items-end justify-center rounded-2xl border-2 border-white/80 p-2 shadow-inner"
                   style={{ backgroundColor: swatch.hex }}
-                />
-                <p className="font-extrabold text-[#0D266B]">{swatch.name}</p>
-                <p className="text-xs font-medium text-[#0D266B]/65">{swatch.desc}</p>
-              </div>
+                >
+                  <span className="rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] font-extrabold text-[#0D266B] opacity-0 transition-opacity group-hover:opacity-100">
+                    {copiedSwatch === swatch.hex ? 'Copied!' : swatch.hex}
+                  </span>
+                </div>
+                <p className="font-fredoka text-base font-bold text-[#0D266B]">{swatch.name}</p>
+                <p className="text-xs font-semibold text-[#0D266B]/60">{swatch.desc}</p>
+              </button>
             ))}
           </div>
         </div>
       </section>
 
+      <WaveDivider fill="#E2F4EA" />
+
       {/* LOCATION SECTION */}
-      <section className="bg-gradient-to-b from-[#EAF6E5] to-[#D3EED8] px-4 py-20">
+      <section id="venue-section" className="bg-gradient-to-b from-[#E2F4EA] to-[#D8EFE5] px-4 py-20">
         <div className="mx-auto max-w-4xl">
           <div className="mb-12 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#CBE4F9] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#3888E8] uppercase">
-              Venue Details
+            <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#2563EB] uppercase shadow-sm">
+              <MapPin className="h-3.5 w-3.5 text-[#3888E8]" />
+              Stadium & Arena
             </span>
-            <h2 className="font-fraunces text-3xl font-black text-[#0D266B] sm:text-5xl">
-              Where to Find Us
+            <h2 className="font-fredoka text-3xl font-bold text-[#0D266B] sm:text-5xl">
+              Where We’ll Celebrate
             </h2>
+            <p className="mt-3 text-base font-medium text-[#0D266B]/75">
+              Join us at this special spot as we mark Levi’s milestone together!
+            </p>
           </div>
 
-          <div className="mb-8 rounded-3xl border-2 border-[#3888E8]/20 bg-white/95 p-7 shadow-2xl sm:p-9">
+          {/* Venue Photo and Map Grid */}
+          <div className="mb-8 grid gap-6 md:grid-cols-2">
+            <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
+              <img
+                src="/assets/location.png"
+                alt="Kenny Rogers Roasters Pasig Shaw Branch"
+                className="h-full min-h-[280px] w-full object-cover"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/assets/hero-bg.jpg';
+                }}
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
+              <iframe
+                title="Kenny Rogers Roasters Pasig Shaw Map"
+                src="https://maps.google.com/maps?q=Kenny+Rogers+Roasters+Shaw+Blvd+Pasig&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: '340px' }}
+                allowFullScreen
+                loading="lazy"
+              />
+            </div>
+          </div>
+
+          <div className="sticker-shadow-blue rounded-[2rem] border-2 border-white bg-white/95 p-7 sm:p-9">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div>
-                <p className="mb-1.5 text-xs font-extrabold tracking-wider text-[#3888E8] uppercase">
+                <span className="mb-2 inline-block rounded-full bg-[#CBE4F9] px-3 py-0.5 text-[11px] font-extrabold tracking-wider text-[#2563EB] uppercase">
                   Celebration Venue
-                </p>
-                <h3 className="mb-2 text-2xl font-black text-[#0D266B] sm:text-3xl">
+                </span>
+                <h3 className="font-fredoka mb-1 text-2xl font-bold text-[#0D266B] sm:text-3xl">
                   Kenny Rogers Roasters
                 </h3>
                 <p className="text-base font-bold text-[#0D266B]">Pasig Shaw Branch</p>
-                <p className="mt-1 text-sm text-[#0D266B]/75">
+                <p className="mt-1 text-sm text-[#0D266B]/70">
                   Shaw Boulevard, Pasig City, Metro Manila
                 </p>
               </div>
@@ -950,7 +1102,7 @@ export default function InvitationPage() {
                   href={googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full bg-[#0D266B] px-6 py-3.5 text-sm font-bold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
+                  className="inline-flex items-center gap-2 rounded-full bg-[#0D266B] px-6 py-3.5 text-sm font-extrabold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
                 >
                   <Navigation className="h-4 w-4" />
                   <span>Open in Maps</span>
@@ -960,7 +1112,7 @@ export default function InvitationPage() {
                 <button
                   type="button"
                   onClick={handleCopyAddress}
-                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#0D266B]/20 bg-white px-5 py-3.5 text-sm font-bold text-[#0D266B] shadow-sm transition hover:bg-[#EAF6E5]"
+                  className="inline-flex items-center gap-2 rounded-full border-2 border-[#0D266B]/15 bg-[#F5FBF3] px-5 py-3.5 text-sm font-extrabold text-[#0D266B] transition hover:bg-[#CBE4F9]/40"
                 >
                   {copiedAddress ? (
                     <>
@@ -977,203 +1129,220 @@ export default function InvitationPage() {
               </div>
             </div>
           </div>
-
-          <div className="overflow-hidden rounded-3xl shadow-2xl ring-4 ring-white">
-            <iframe
-              title="Kenny Rogers Roasters Pasig Shaw Map"
-              src="https://maps.google.com/maps?q=Kenny+Rogers+Roasters+Shaw+Blvd+Pasig&t=&z=16&ie=UTF8&iwloc=&output=embed"
-              width="100%"
-              height="420"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-            />
-          </div>
         </div>
       </section>
 
-      {/* SPECIAL NOTE SECTION */}
-      <section className="bg-gradient-to-b from-[#D3EED8] to-[#EAF6E5] px-4 py-20">
-        <div className="mx-auto max-w-3xl">
-          <div className="cream-card rounded-3xl border-2 border-[#E8D7C3] p-8 shadow-2xl sm:p-12">
-            {isGodparent && (
-              <div className="mb-6 flex justify-center">
-                <div className="inline-flex items-center gap-2 rounded-full bg-[#CBE4F9] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#0D266B] uppercase shadow-sm">
-                  <Award className="h-4 w-4 text-[#3888E8]" />
-                  <span>
-                    Special Role: {inviteType === 'ninong' ? 'Ninong' : 'Ninang'} {guestName}
-                  </span>
-                </div>
-              </div>
-            )}
+      <WaveDivider fill="#F5FBF3" />
 
-            <div className="mb-6 flex items-center justify-center gap-3">
-              <h3 className="font-fraunces text-3xl font-black text-[#0D266B]">
-                A Special Note
-              </h3>
-            </div>
+      {/* SPECIAL NOTE & MESSAGE FOR LEVI */}
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#F5FBF3] via-[#F2F9EF] to-[#EAF6E5] px-4 py-20">
+        <PastelSportsPattern opacity={0.12} />
 
-            {isGodparent && (
-              <p className="mb-5 text-center text-base leading-relaxed font-semibold text-[#8E3524] sm:text-lg">
-                Dearest {inviteType === 'ninong' ? 'Ninong' : 'Ninang'} {guestName}, thank you for accepting the special honor of guiding and praying for Levi as he grows in faith and love.
-              </p>
-            )}
-
-            <p className="mb-5 text-center text-base leading-relaxed text-[#0D266B] sm:text-lg">
-              Your presence, prayers, and warm wishes are the greatest gifts Levi could ever receive as he celebrates his first year and receives God's blessing. We have reserved{' '}
-              <span className="font-extrabold text-[#8E3524]">
-                {reservedSeats === 1 ? '1 seat' : `${reservedSeats} seats`}
-              </span>{' '}
-              especially for you!
-            </p>
-
-            <p className="mb-7 text-center text-sm leading-relaxed text-[#0D266B]/85 sm:text-base">
-              Thank you for being part of this joyful milestone in his life. We can't wait to celebrate with you!
-            </p>
-
-            <div className="rounded-2xl border-l-4 border-[#E89B4C] bg-white/80 px-6 py-4 shadow-sm">
-              <p className="mb-2 text-sm italic leading-relaxed text-[#0D266B]/85">
-                "Surely the Lord GOD will do nothing, but he revealeth his secret unto his servants the prophets."
-              </p>
-              <p className="text-right text-xs font-extrabold text-[#8E3524]">— Amos 3:7</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* DO YOU HAVE ANY MESSAGE FOR LEVI? */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#EAF6E5] via-[#F2F9EF] to-[#EAF6E5] px-4 py-20">
-        <PastelSportsPattern opacity={0.11} />
-
-        <div className="relative z-10 mx-auto max-w-4xl">
-          <div className="mb-10 text-center">
-            <span className="mb-4 inline-flex items-center gap-2 rounded-full bg-[#FADAD1] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#8E3524] uppercase shadow-sm">
-              Birthday & Christening Wishes
-            </span>
-            <h2 className="font-fraunces mb-3 text-3xl font-black text-[#0D266B] sm:text-5xl">
-              Do you have any message for Levi?
-            </h2>
-            <p className="mx-auto max-w-xl text-sm font-medium text-[#0D266B]/75 sm:text-base">
-              Leave a prayer, blessing, or sweet birthday wish for Levi to read as he grows up!
-            </p>
-          </div>
-
-          {/* Wish Submission Card */}
-          <form
-            onSubmit={handleWishSubmit}
-            className="cream-card mb-10 rounded-3xl border-2 border-white p-6 shadow-xl sm:p-8"
-          >
-            <div className="mb-4">
-              <div className="mb-1.5 flex items-center justify-between">
-                <label
-                  htmlFor="wish-sender"
-                  className="block text-xs font-extrabold tracking-wider text-[#0D266B]/75 uppercase"
-                >
-                  Your Name
-                </label>
+        <div className="relative z-10 mx-auto max-w-7xl">
+          <div className="grid gap-8 lg:grid-cols-2">
+            {/* LEFT: Special Note */}
+            <div className="cream-card sticker-shadow-butter flex flex-col justify-between rounded-[2rem] border-2 border-[#FCF0C4] p-8 sm:p-10">
+              <div>
                 {isGodparent && (
-                  <span className="rounded-full bg-[#CBE4F9] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0D266B]">
-                    {inviteType === 'ninong' ? 'Ninong' : 'Ninang'}
-                  </span>
-                )}
-              </div>
-              <input
-                id="wish-sender"
-                type="text"
-                value={senderInput}
-                onChange={(e) => setSenderInput(e.target.value)}
-                placeholder={
-                  inviteType === 'ninong'
-                    ? 'Ninong (Your Name)'
-                    : inviteType === 'ninang'
-                    ? 'Ninang (Your Name)'
-                    : 'Enter your name'
-                }
-                className="w-full rounded-2xl border-2 border-[#0D266B]/15 bg-white px-4 py-3 text-sm font-bold text-[#0D266B] placeholder-[#0D266B]/40 transition focus:border-[#3888E8] focus:outline-none"
-              />
-            </div>
-
-            <div className="mb-5">
-              <label
-                htmlFor="wish-message"
-                className="mb-1.5 block text-xs font-extrabold tracking-wider text-[#0D266B]/75 uppercase"
-              >
-                Your Message for Levi
-              </label>
-              <textarea
-                id="wish-message"
-                rows={3}
-                required
-                value={messageInput}
-                onChange={(e) => setMessageInput(e.target.value)}
-                placeholder="Write a birthday wish, prayer, or advice for Levi..."
-                className="w-full resize-none rounded-2xl border-2 border-[#0D266B]/15 bg-white px-4 py-3 text-sm font-medium text-[#0D266B] placeholder-[#0D266B]/40 transition focus:border-[#3888E8] focus:outline-none"
-              />
-            </div>
-
-            <div className="flex flex-wrap items-center justify-between gap-3">
-              {wishSubmitted ? (
-                <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#2E8540]">
-                  <Check className="h-4 w-4" />
-                  Thank you! Your message for Levi has been posted.
-                </p>
-              ) : (
-                <p className="text-xs font-semibold text-[#0D266B]/60">
-                  Your note will appear on Levi's celebration wall below.
-                </p>
-              )}
-
-              <button
-                type="submit"
-                className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#0D266B] px-6 py-3 text-sm font-extrabold text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
-              >
-                <Send className="h-4 w-4" />
-                Send Message
-              </button>
-            </div>
-          </form>
-
-          {/* Posted Messages Grid */}
-          <div className="grid gap-5 sm:grid-cols-2">
-            {wishes.map((wish) => (
-              <div
-                key={wish.id}
-                className="flex flex-col justify-between rounded-3xl border-2 border-white bg-white/95 p-6 shadow-md transition-transform hover:-translate-y-1"
-              >
-                <p className="mb-5 text-sm leading-relaxed font-medium text-[#0D266B]/85 sm:text-base">
-                  “{wish.message}”
-                </p>
-
-                <div className="flex items-center justify-between border-t border-[#0D266B]/10 pt-3">
-                  <div className="flex items-center gap-2.5">
-                    <span
-                      className="flex h-8 w-8 items-center justify-center rounded-full text-xs font-black text-[#0D266B]"
-                      style={{ backgroundColor: wish.accentBg }}
-                    >
-                      {wish.senderName.charAt(0).toUpperCase()}
-                    </span>
-                    <div>
-                      <p className="text-sm font-extrabold text-[#0D266B]">{wish.senderName}</p>
-                      <p className="text-[11px] font-bold text-[#8E3524]">{wish.roleLabel}</p>
+                  <div className="mb-6 flex justify-center">
+                    <div className="inline-flex items-center gap-2 rounded-full bg-[#CBE4F9] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#0D266B] uppercase shadow-sm">
+                      <Award className="h-4 w-4 text-[#2563EB]" />
+                      <span>
+                        Godparent Honor: {inviteType === 'ninong' ? 'Ninong' : 'Ninang'} {guestName}
+                      </span>
                     </div>
                   </div>
-                  <span className="text-[11px] font-semibold text-[#0D266B]/50">
-                    {wish.createdAt}
-                  </span>
-                </div>
+                )}
+
+                <h3 className="font-fredoka mb-5 text-center text-2xl font-bold text-[#0D266B] sm:text-3xl">
+                  A Special Note
+                </h3>
+
+                {isGodparent && (
+                  <p className="mb-5 rounded-2xl bg-[#FADAD1]/45 p-4 text-center text-sm leading-relaxed font-semibold text-[#8E3524] sm:text-base">
+                    Dearest {inviteType === 'ninong' ? 'Ninong' : 'Ninang'} {guestName}, thank you for accepting the special honor of guiding and praying for Levi as he grows in faith and love.
+                  </p>
+                )}
+
+                <p className="mb-5 text-center text-sm leading-relaxed text-[#0D266B] sm:text-base">
+                  Your presence, prayers, and warm wishes are the greatest gifts Levi could ever receive as he celebrates his first year and receives God’s blessing. We have reserved{' '}
+                  <span className="rounded-lg bg-[#FCF0C4] px-2 py-0.5 font-extrabold text-[#8A5A00]">
+                    {reservedSeats === 1 ? '1 seat' : `${reservedSeats} seats`}
+                  </span>{' '}
+                  especially for you!
+                </p>
+
+                <p className="mb-7 text-center text-xs leading-relaxed text-[#0D266B]/80 sm:text-sm">
+                  Thank you for being part of this joyful milestone in his life. We can’t wait to celebrate with you!
+                </p>
               </div>
-            ))}
+
+              <div className="rounded-2xl border-l-4 border-[#E89B4C] bg-white/90 px-5 py-4 shadow-sm">
+                <p className="mb-2 text-xs italic leading-relaxed text-[#0D266B]/85 sm:text-sm">
+                  "Surely the Lord GOD will do nothing, but he revealeth his secret unto his servants the prophets."
+                </p>
+                <p className="text-right text-[11px] font-extrabold text-[#8E3524]">— Amos 3:7</p>
+              </div>
+            </div>
+
+            {/* RIGHT: Message for Levi */}
+            <div className="flex flex-col justify-between">
+              <div className="mb-6 text-center">
+                <span className="mb-3 inline-flex items-center gap-1.5 rounded-full bg-[#FADAD1] px-4 py-1.5 text-xs font-extrabold tracking-wider text-[#8E3524] uppercase shadow-sm">
+                  Locker Room Notes
+                </span>
+                <h2 className="font-fredoka mb-2 text-2xl font-bold text-[#0D266B] sm:text-4xl">
+                  Send a Wish to Levi
+                </h2>
+                <p className="mx-auto max-w-md text-xs font-medium text-[#0D266B]/75 sm:text-sm">
+                  Leave a prayer, blessing, or sweet birthday note for Levi’s keepsake wall!
+                </p>
+              </div>
+
+              {/* Wish Submission Card */}
+              <form
+                onSubmit={handleWishSubmit}
+                className="cream-card sticker-shadow-peach rounded-[2rem] border-2 border-[#FADAD1] p-6 sm:p-8"
+              >
+                <div className="mb-4">
+                  <div className="mb-1.5 flex items-center justify-between">
+                    <label
+                      htmlFor="wish-sender"
+                      className="block text-xs font-extrabold tracking-wider text-[#0D266B]/75 uppercase"
+                    >
+                      Your Name
+                    </label>
+                    {isGodparent && (
+                      <span className="rounded-full bg-[#CBE4F9] px-2.5 py-0.5 text-[11px] font-extrabold text-[#0D266B]">
+                        {inviteType === 'ninong' ? 'Ninong' : 'Ninang'}
+                      </span>
+                    )}
+                  </div>
+                  <input
+                    id="wish-sender"
+                    type="text"
+                    value={senderInput}
+                    onChange={(e) => setSenderInput(e.target.value)}
+                    placeholder={
+                      inviteType === 'ninong'
+                        ? 'Ninong (Your Name)'
+                        : inviteType === 'ninang'
+                        ? 'Ninang (Your Name)'
+                        : 'Enter your name'
+                    }
+                    className="w-full rounded-2xl border-2 border-[#0D266B]/10 bg-white px-4 py-3 text-sm font-bold text-[#0D266B] placeholder-[#0D266B]/40 transition focus:border-[#3888E8] focus:outline-none"
+                  />
+                </div>
+
+                <div className="mb-5">
+                  <label
+                    htmlFor="wish-message"
+                    className="mb-1.5 block text-xs font-extrabold tracking-wider text-[#0D266B]/75 uppercase"
+                  >
+                    Your Message for Levi
+                  </label>
+                  <textarea
+                    id="wish-message"
+                    rows={4}
+                    required
+                    value={messageInput}
+                    onChange={(e) => setMessageInput(e.target.value)}
+                    placeholder="Write a birthday wish, prayer, or advice for our little MVP..."
+                    className="w-full resize-none rounded-2xl border-2 border-[#0D266B]/10 bg-white px-4 py-3 text-sm font-medium text-[#0D266B] placeholder-[#0D266B]/40 transition focus:border-[#3888E8] focus:outline-none"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  {wishSubmitted ? (
+                    <p className="inline-flex items-center gap-1.5 text-sm font-extrabold text-[#2E8540]">
+                      <Check className="h-4 w-4" />
+                      Posted to Levi’s celebration wall!
+                    </p>
+                  ) : (
+                    <p className="text-xs font-semibold text-[#0D266B]/60">
+                      Appears on the celebration wall below.
+                    </p>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isSubmittingWish}
+                    className="ml-auto inline-flex items-center gap-2 rounded-full bg-[#0D266B] px-6 py-3 text-sm font-extrabold text-white shadow-lg transition-transform hover:scale-105 active:scale-95 disabled:opacity-60"
+                  >
+                    <Send className="h-4 w-4" />
+                    {isSubmittingWish ? 'Sending...' : 'Send Message'}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          {/* Posted Messages Grid */}
+          <div className="mt-16">
+            <div className="mb-8 text-center">
+              <h3 className="font-fredoka text-2xl font-bold text-[#0D266B] sm:text-4xl">
+                Celebration Wall
+              </h3>
+              <p className="mt-1 text-xs font-semibold text-[#0D266B]/65 sm:text-sm">
+                Messages from Levi’s cheering squad
+              </p>
+            </div>
+
+            {wishes.length === 0 ? (
+              <div className="mx-auto max-w-md rounded-3xl border-2 border-dashed border-[#0D266B]/15 bg-white/70 p-8 text-center">
+                <p className="font-fredoka text-lg font-bold text-[#0D266B]">
+                  Be the first to cheer for Levi!
+                </p>
+                <p className="mt-1 text-xs text-[#0D266B]/65">
+                  Write a birthday wish above to pin the very first note.
+                </p>
+              </div>
+            ) : (
+              <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {wishes.map((wish) => (
+                  <div
+                    key={wish.id}
+                    className="flex flex-col justify-between rounded-[1.75rem] border-2 border-white bg-white p-6 shadow-[0_10px_25px_-8px_rgba(13,38,107,0.1)] transition-transform hover:-translate-y-1"
+                  >
+                    <p className="mb-5 text-sm leading-relaxed font-medium text-[#0D266B]/85 sm:text-base">
+                      "{wish.message}"
+                    </p>
+
+                    <div className="flex items-center justify-between border-t border-[#0D266B]/10 pt-3.5">
+                      <div className="flex items-center gap-2.5">
+                        <span
+                          className="flex h-9 w-9 items-center justify-center rounded-full text-xs font-black text-[#0D266B] shadow-inner"
+                          style={{ backgroundColor: wish.accentBg }}
+                        >
+                          {wish.senderName.charAt(0).toUpperCase()}
+                        </span>
+                        <div>
+                          <p className="text-sm font-extrabold text-[#0D266B]">{wish.senderName}</p>
+                          <p className="text-[11px] font-bold text-[#8E3524]">{wish.roleLabel}</p>
+                        </div>
+                      </div>
+                      <span className="text-[11px] font-semibold text-[#0D266B]/50">
+                        {wish.createdAt}
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </section>
 
       {/* FOOTER */}
-      <footer className="border-t-2 border-[#0D266B]/10 bg-gradient-to-b from-[#EAF6E5] to-[#E6F6E2] px-4 py-16 text-center">
+      <footer className="relative overflow-hidden border-t-2 border-[#D3EED8] bg-[#EAF6E5] px-4 py-16 text-center">
         <div className="mx-auto max-w-2xl">
-          <p className="mb-3 text-xl font-bold text-[#0D266B]">
+          <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FCF0C4] text-[#D98218] shadow-sm">
+            <Trophy className="h-6 w-6" />
+          </div>
+          <p className="font-fredoka mb-2 text-2xl font-bold text-[#0D266B]">
             See you at the celebration!
           </p>
-          <p className="mb-1 text-base font-medium text-[#0D266B]/75">With love and gratitude,</p>
+          <p className="mb-1 text-sm font-semibold text-[#0D266B]/70">With love and gratitude,</p>
           <p className="font-fraunces text-3xl font-black text-[#E89B4C]">The Llames Family</p>
         </div>
       </footer>
