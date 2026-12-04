@@ -2,14 +2,22 @@ import { useState, useEffect, useCallback } from 'react';
 import LandingPage from '../pages/landing';
 import EnvelopePage from '../pages/envelope';
 import InvitationPage from '../pages/invitation';
+import AdminPage from '../pages/admin';
+import HoopsPage from '../pages/hoops';
 
-type Page = 'landing' | 'envelope' | 'invitation';
+type Page = 'landing' | 'envelope' | 'invitation' | 'admin' | 'hoops';
 
 function getInitialPage(): Page {
   const rawSearch = window.location.search.replace(/^\?/, '').toLowerCase();
   const pathname = window.location.pathname.toLowerCase();
   const firstSegment = rawSearch.split('&')[0];
 
+  if (firstSegment === 'admin' || pathname === '/admin') {
+    return 'admin';
+  }
+  if (firstSegment === 'hoops' || pathname === '/hoops') {
+    return 'hoops';
+  }
   if (firstSegment === 'invitation' || pathname === '/invitation') {
     return 'invitation';
   }
@@ -41,6 +49,14 @@ export default function App() {
     window.scrollTo(0, 0);
     setCurrentPage('invitation');
   }, []);
+
+  if (currentPage === 'admin') {
+    return <AdminPage />;
+  }
+
+  if (currentPage === 'hoops') {
+    return <HoopsPage />;
+  }
 
   if (currentPage === 'invitation') {
     return <InvitationPage />;

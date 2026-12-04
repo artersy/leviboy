@@ -1,169 +1,296 @@
-# 🎉 Levi Amsthrven's 1st Birthday & Christening Invitation
+# 🎂 Levi's 1st Birthday & Christening - Wishes App
 
-A beautiful, interactive digital invitation for Levi's first birthday and christening celebration with a persistent guest wishes feature.
+A beautiful interactive web app for collecting birthday wishes, now with Google Sheets integration for easy data management and backup.
 
-## ✨ Features
+## 🌟 Features
 
-- 🎨 Beautiful pastel sports-themed design
-- 📅 Live countdown to the event
-- 📸 12-month milestone photo gallery
-- 💬 **Guest wishes/messages that persist across all visitors**
-- 📍 Venue information with Google Maps integration
-- 📆 Add to Google Calendar functionality
-- 👔 Dress code information
+- 🎨 Beautiful, animated UI
+- 💌 Interactive envelope opening animation
+- 📝 Guest wish submission with custom styling
+- 📊 **Google Sheets integration** - Auto-sync and backup
+- 🎛️ Admin panel for data management
 - 📱 Fully responsive design
+- 🔄 Real-time wish display
 
 ## 🚀 Quick Start
 
 ### Prerequisites
+- Node.js 18+ installed
+- npm or yarn package manager
 
-- Node.js (v16 or higher)
-- npm
+### Installation
 
-### Option 1: Run with PowerShell Script (Easiest)
+```powershell
+# Clone or navigate to the project
+cd c:\Users\Lea\Levi\leviboy
 
-1. Open PowerShell in the project folder
-2. Run:
-   ```powershell
-   .\start-dev.ps1
-   ```
+# Install frontend dependencies
+npm install
 
-This will automatically start both the backend API and frontend dev server in separate windows.
+# Install backend dependencies
+cd server
+npm install
+cd ..
+```
 
-### Option 2: Manual Setup
+### Running Locally
 
-1. **Install dependencies for the main project:**
-   ```bash
-   npm install
-   ```
+```powershell
+# Terminal 1 - Start Backend
+cd server
+npm start
 
-2. **Install dependencies for the backend server:**
-   ```bash
-   cd server
-   npm install
-   cd ..
-   ```
+# Terminal 2 - Start Frontend
+npm run dev
+```
 
-3. **Start the backend server (in one terminal):**
-   ```bash
-   cd server
-   npm run dev
-   ```
+Access the app at:
+- **Main site:** http://localhost:5173
+- **Admin panel:** http://localhost:5173?admin
+- **API:** http://localhost:3001
 
-4. **Start the frontend (in another terminal):**
-   ```bash
-   npm run dev
-   ```
+## 📊 Google Sheets Integration (Optional)
 
-5. **Open your browser:**
-   - Frontend: http://localhost:5173
-   - Backend API: http://localhost:3001
+### Why Google Sheets?
+- ✅ Automatic cloud backup of all wishes
+- ✅ Easy data export to Excel/CSV
+- ✅ Share with family in real-time
+- ✅ Use Google Sheets formulas for analysis
+- ✅ View and edit wishes from anywhere
+
+### Setup Google Sheets (20 minutes)
+
+**📖 Detailed Guide:** See [`GET_STARTED.md`](GET_STARTED.md)
+
+**Quick Steps:**
+1. Create Google Cloud project
+2. Enable Google Sheets API
+3. Create service account & download credentials
+4. Create a Google Sheet and share with service account
+5. Configure `.env` file in `server/` folder
+6. Run `node server/test-sheets.js` to verify
+
+**Without Google Sheets:**
+The app works perfectly fine without it! Wishes are saved to `server/wishes.json`.
 
 ## 📁 Project Structure
 
 ```
 leviboy/
-├── pages/
-│   └── invitation.tsx          # Main invitation page
-├── server/
-│   ├── index.js               # Backend API server
-│   ├── package.json           # Server dependencies
-│   ├── wishes.json            # Persistent wishes storage (auto-created)
-│   └── README.md              # Server documentation
-├── utils/
-│   └── wishesApi.ts           # API client utilities
-├── assets/                    # Images and static assets
-├── .env                       # Environment configuration
-├── start-dev.ps1             # PowerShell startup script
-└── package.json              # Main project dependencies
+├── 📄 README.md                          # This file
+├── 📄 GET_STARTED.md                     # Google Sheets setup guide
+├── 📄 QUICK_REFERENCE.md                 # Command reference
+├── 📄 package.json                       # Frontend dependencies
+│
+├── pages/                                # React pages
+│   ├── landing.tsx                       # Landing page
+│   ├── envelope.tsx                      # Interactive envelope
+│   ├── invitation.tsx                    # Main invitation & wishes
+│   └── admin.tsx                         # Admin panel (NEW!)
+│
+├── src/
+│   ├── App.tsx                           # Main app router
+│   ├── main.tsx                          # Entry point
+│   └── index.css                         # Global styles
+│
+└── server/                               # Backend API
+    ├── index.js                          # Express server
+    ├── sheetsService.js                  # Google Sheets integration (NEW!)
+    ├── wishes.json                       # Local database
+    ├── .env                              # Configuration (create this)
+    ├── .env.example                      # Configuration template
+    ├── google-credentials.json           # Service account (download)
+    ├── test-sheets.js                    # Test script (NEW!)
+    ├── GOOGLE_SHEETS_SETUP.md            # Detailed setup guide (NEW!)
+    └── package.json                      # Backend dependencies
 ```
+
+## 🎯 Usage
+
+### For Guests
+1. Visit the main site
+2. Click through the envelope animation
+3. View the invitation
+4. Submit a birthday wish
+5. See all wishes from other guests
+
+### For Admins
+1. Visit `?admin` route
+2. **Sync to Google Sheets**: Push all wishes to cloud
+3. **Import from Google Sheets**: Pull wishes from cloud
+4. Use for backups and data management
 
 ## 🔧 Configuration
 
-The `.env` file contains the API URL configuration:
+### Environment Variables
+
+Create `server/.env`:
+
+```env
+PORT=3001
+GOOGLE_SHEET_ID=your_spreadsheet_id_here
+GOOGLE_CREDENTIALS_PATH=./google-credentials.json
+```
+
+### Frontend Environment (Optional)
+
+Create `.env` in root:
 
 ```env
 VITE_API_URL=http://localhost:3001
 ```
 
-For production, update this to your deployed backend URL.
+## 📡 API Endpoints
 
-## 💾 Guest Wishes Backend
+### Wishes
+- `GET /api/wishes` - Get all wishes
+- `POST /api/wishes` - Create a new wish (auto-syncs to sheets)
 
-Guest wishes are now stored persistently on the backend server instead of localStorage. This means:
+### Google Sheets Sync
+- `POST /api/sync-to-sheets` - Push all wishes to Google Sheets
+- `POST /api/import-from-sheets` - Import wishes from Google Sheets
 
-- ✅ All visitors see the same messages
-- ✅ Messages persist even after clearing browser data
-- ✅ Real-time updates across all users
-- ✅ Messages are stored in `server/wishes.json`
+## 🛠️ Development
 
-### API Endpoints
+### Tech Stack
+- **Frontend:** React 18, TypeScript, Vite, Tailwind CSS
+- **Backend:** Node.js, Express
+- **Database:** JSON file (local) + Google Sheets (cloud)
+- **Animations:** Lucide React icons, CSS animations
 
-- **GET /api/wishes** - Retrieve all wishes
-- **POST /api/wishes** - Submit a new wish
+### Scripts
 
-See `server/README.md` for detailed API documentation.
-
-## 🎨 Customization
-
-### Personalized Invites
-
-You can personalize invites with URL parameters:
-
-```
-http://localhost:5173/?&John-Doe&2
-```
-
-Format: `?&{Name}&{Number-of-Seats}`
-
-For godparents, prefix with "ninong" or "ninang":
-```
-http://localhost:5173/?&ninongJohn-Doe&2
-http://localhost:5173/?&ninangJane-Smith&1
+```json
+{
+  "dev": "vite",                    // Start dev server
+  "build": "vite build",            // Build for production
+  "preview": "vite preview"         // Preview production build
+}
 ```
 
-## 🚀 Production Deployment
+**Backend scripts:**
+```json
+{
+  "start": "node index.js",         // Start API server
+  "test-sheets": "node test-sheets.js"  // Test Google Sheets
+}
+```
 
-### Frontend (Vite)
+## 🧪 Testing
 
-Deploy to Vercel, Netlify, or any static hosting:
+### Test Google Sheets Integration
+```powershell
+cd server
+node test-sheets.js
+```
 
-1. Build the project:
-   ```bash
-   npm run build
-   ```
+### Test API Endpoints
+```powershell
+# Get all wishes
+curl http://localhost:3001/api/wishes
 
-2. Deploy the `dist/` folder
+# Create a wish
+curl -X POST http://localhost:3001/api/wishes \
+  -H "Content-Type: application/json" \
+  -d '{"senderName":"Test","roleLabel":"Friend","message":"Hello!"}'
+```
 
-3. Update `.env` with your production API URL
+## 🚢 Deployment
 
-### Backend (Express)
+### Deploy to Vercel (Frontend)
+```powershell
+npm run build
+vercel deploy
+```
 
-Deploy to Railway, Render, Heroku, or any Node.js hosting:
+### Deploy to Heroku (Backend)
+```powershell
+cd server
+heroku create levi-wishes-api
+git push heroku main
+```
 
-1. Push the `server/` folder to your hosting service
-2. Set environment variable `PORT` if required
-3. Update frontend's `VITE_API_URL` to point to deployed backend
+**Environment Variables for Production:**
+- Set `GOOGLE_SHEET_ID` in your hosting platform
+- Upload `google-credentials.json` securely
+- Set `VITE_API_URL` to your production API URL
 
-### Recommended: Use a Database for Production
+## 📚 Documentation
 
-For production, consider replacing `wishes.json` with a proper database:
-- MongoDB (with Mongoose)
-- PostgreSQL (with Prisma)
-- Supabase
-- Firebase Firestore
+| Document | Purpose |
+|----------|---------|
+| **[GET_STARTED.md](GET_STARTED.md)** | Step-by-step Google Sheets setup |
+| **[QUICK_REFERENCE.md](QUICK_REFERENCE.md)** | Commands and API reference |
+| **[SETUP_SUMMARY.md](SETUP_SUMMARY.md)** | What was added for Google Sheets |
+| **[README_SHEETS_INTEGRATION.md](README_SHEETS_INTEGRATION.md)** | Detailed integration guide |
+| **[ARCHITECTURE.md](ARCHITECTURE.md)** | Technical architecture |
+| **[server/GOOGLE_SHEETS_SETUP.md](server/GOOGLE_SHEETS_SETUP.md)** | Google Cloud setup |
+
+## 🔐 Security
+
+- ✅ Credentials in `.gitignore`
+- ✅ Service account with minimal permissions
+- ✅ CORS enabled for specific origins
+- ✅ Input validation on all endpoints
+- ✅ No sensitive data in code
+
+**Never commit:**
+- `google-credentials.json`
+- `.env` files
+
+## 🐛 Troubleshooting
+
+### Google Sheets not working?
+1. Run: `node server/test-sheets.js`
+2. Check server logs for "Google Sheets: Enabled"
+3. Verify credentials file exists
+4. Confirm spreadsheet is shared with service account
+
+### Admin panel not loading?
+1. Try: `http://localhost:5173/?admin`
+2. Check browser console (F12)
+3. Verify `pages/admin.tsx` exists
+4. Restart dev server
+
+### API errors?
+1. Check if server is running: `http://localhost:3001/api/wishes`
+2. Verify CORS settings
+3. Check server console logs
+
+## 🤝 Contributing
+
+This is a personal project for Levi's birthday, but feel free to fork and adapt for your own events!
 
 ## 📝 License
 
-Personal project for Levi Amsthrven's celebration.
+Personal use only. Made with ❤️ for Levi's special day.
 
-## 🎊 Event Details
+## 🎉 Acknowledgments
 
-- **Date:** December 12, 2026 (Saturday)
-- **Time:** 1:00 PM onwards
-- **Venue:** Kenny Rogers Roasters, Shaw Boulevard, Pasig City
-- **Dress Code:** Pastel Paradise
+- Built with React, Express, and Google Sheets API
+- Icons by Lucide React
+- Styled with Tailwind CSS
 
 ---
 
-Made with ❤️ for Levi's special day
+## 🎊 Celebration Details
+
+**Event:** Levi's 1st Birthday & Christening
+**Date:** [Your event date]
+**Made with love by:** Tita Lea and family
+
+---
+
+## 📞 Support
+
+For technical issues:
+1. Check the documentation files listed above
+2. Run the test scripts
+3. Review server logs
+4. Check the troubleshooting sections
+
+---
+
+**Happy Birthday, Levi! 🎂🎈**
+
+May your first year be filled with joy, love, and wonderful memories!
