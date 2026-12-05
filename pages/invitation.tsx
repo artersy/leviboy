@@ -220,6 +220,16 @@ function formatNameWithTitle(name: string, type: InviteType): string {
   return cleanName;
 }
 
+function formatWishDate(dateString: string): string {
+  const date = new Date(dateString);
+  const options: Intl.DateTimeFormatOptions = { 
+    year: 'numeric', 
+    month: 'long', 
+    day: '2-digit' 
+  };
+  return date.toLocaleDateString('en-US', options);
+}
+
 function PastelSportsPattern({ opacity = 0.16 }) {
   return (
     <svg
@@ -1123,33 +1133,7 @@ export default function InvitationPage() {
             </p>
           </div>
 
-          {/* Venue Photo and Map Grid */}
-          <div className="mb-8 grid gap-6 md:grid-cols-2">
-            <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
-              <img
-                src="/assets/location.png"
-                alt="Kenny Rogers Roasters Pasig Shaw Branch"
-                className="h-full min-h-[280px] w-full object-cover"
-                onError={(e) => {
-                  (e.currentTarget as HTMLImageElement).src = '/assets/hero-bg.jpg';
-                }}
-              />
-            </div>
-
-            <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
-              <iframe
-                title="Kenny Rogers Roasters Pasig Shaw Map"
-                src="https://maps.google.com/maps?q=Kenny+Rogers+Roasters+Shaw+Blvd+Pasig&t=&z=16&ie=UTF8&iwloc=&output=embed"
-                width="100%"
-                height="100%"
-                style={{ border: 0, minHeight: '340px' }}
-                allowFullScreen
-                loading="lazy"
-              />
-            </div>
-          </div>
-
-          <div className="sticker-shadow-blue rounded-[2rem] border-2 border-white bg-white/95 p-7 sm:p-9">
+          <div className="sticker-shadow-blue mb-8 rounded-[2rem] border-2 border-white bg-white/95 p-7 sm:p-9">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div>
                 <span className="mb-2 inline-block rounded-full bg-[#CBE4F9] px-3 py-0.5 text-[11px] font-extrabold tracking-wider text-[#2563EB] uppercase">
@@ -1194,6 +1178,32 @@ export default function InvitationPage() {
                   )}
                 </button>
               </div>
+            </div>
+          </div>
+
+          {/* Venue Photo and Map Grid */}
+          <div className="grid gap-6 md:grid-cols-2">
+            <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
+              <img
+                src="/assets/location.png"
+                alt="Kenny Rogers Roasters Pasig Shaw Branch"
+                className="h-full min-h-[280px] w-full object-cover"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = '/assets/hero-bg.jpg';
+                }}
+              />
+            </div>
+
+            <div className="overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-xl">
+              <iframe
+                title="Kenny Rogers Roasters Pasig Shaw Map"
+                src="https://maps.google.com/maps?q=Kenny+Rogers+Roasters+Shaw+Blvd+Pasig&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                width="100%"
+                height="100%"
+                style={{ border: 0, minHeight: '340px' }}
+                allowFullScreen
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
@@ -1389,7 +1399,7 @@ export default function InvitationPage() {
                         </div>
                       </div>
                       <span className="text-[11px] font-semibold text-[#0D266B]/50">
-                        {wish.createdAt}
+                        {formatWishDate(wish.createdAt)}
                       </span>
                     </div>
                   </div>

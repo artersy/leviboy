@@ -1,0 +1,92 @@
+🚀 QUICK DEPLOY REFERENCE CARD
+
+═══════════════════════════════════════════════════════════════
+📋 STEP 1: PREPARE CREDENTIALS
+═══════════════════════════════════════════════════════════════
+Run in PowerShell:
+> .\prepare-credentials.ps1
+
+This will copy your credentials to clipboard.
+
+═══════════════════════════════════════════════════════════════
+📋 STEP 2: PUSH TO GITHUB
+═══════════════════════════════════════════════════════════════
+> git add .
+> git commit -m "Add Google Sheets integration"
+> git push
+
+═══════════════════════════════════════════════════════════════
+📋 STEP 3: DEPLOY TO VERCEL
+═══════════════════════════════════════════════════════════════
+1. Go to: https://vercel.com
+2. Click "Add New Project"
+3. Import your GitHub repository
+4. Add environment variables (before clicking Deploy):
+
+   GOOGLE_SHEETS_CREDENTIALS = (paste from clipboard)
+   GOOGLE_SHEET_ID = 1kISbyhNMd4eeEkE9nvOo3ZMyX6_gS_N4yHndotPNsKk
+
+5. Click "Deploy"
+
+═══════════════════════════════════════════════════════════════
+📋 STEP 4: TEST
+═══════════════════════════════════════════════════════════════
+1. Visit your deployed site
+2. Submit a test wish
+3. Check your Google Sheet: 
+   https://docs.google.com/spreadsheets/d/1kISbyhNMd4eeEkE9nvOo3ZMyX6_gS_N4yHndotPNsKk
+
+═══════════════════════════════════════════════════════════════
+🔧 LOCAL DEVELOPMENT
+═══════════════════════════════════════════════════════════════
+Terminal 1:
+> cd server
+> npm start
+
+Terminal 2:
+> npm run dev
+
+Or combined:
+> npm run dev:all
+
+Make sure .env.local has:
+VITE_API_URL=http://localhost:3001
+
+═══════════════════════════════════════════════════════════════
+📱 SHARE YOUR INVITATION
+═══════════════════════════════════════════════════════════════
+Base URL:
+https://your-site.vercel.app
+
+Personalized:
+https://your-site.vercel.app/?&John-Doe&2
+https://your-site.vercel.app/?&ninong-Mike-Santos&1
+https://your-site.vercel.app/?&ninang-Maria-Cruz&2
+
+Format: ?&Name-With-Hyphens&NumberOfSeats
+
+═══════════════════════════════════════════════════════════════
+🐛 TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════
+"Failed to save message":
+- Check Vercel function logs
+- Verify environment variables are set
+- Ensure credentials are single-line JSON
+
+Wishes not in Google Sheet:
+- Check service account has Editor permission
+- Verify sheet is shared with service account email
+- Look for errors in Vercel function logs
+
+═══════════════════════════════════════════════════════════════
+📚 FULL DOCUMENTATION
+═══════════════════════════════════════════════════════════════
+• DEPLOYMENT_QUICK_START.md - 5-minute guide
+• VERCEL_GOOGLE_SHEETS_SETUP.md - Detailed setup
+• INTEGRATION_SUMMARY.md - What was changed
+
+═══════════════════════════════════════════════════════════════
+💰 COST: $0/month (all free tier!)
+═══════════════════════════════════════════════════════════════
+
+Made with ❤️ for Levi's 1st Birthday & Christening

@@ -15,6 +15,10 @@ build/
 # Wishes data (keep this for local dev, Vercel uses Upstash)
 server/wishes.json
 
+# Google Sheets credentials (NEVER commit this!)
+server/google-credentials.json
+google-credentials.json
+
 # Logs
 *.log
 npm-debug.log*

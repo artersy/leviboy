@@ -1,7 +1,9 @@
-// Vercel Serverless Function for handling wishes with Upstash Redis
+// Vercel Serverless Function for handling wishes with Upstash Redis and Google Sheets
 import { Redis } from '@upstash/redis';
+import { google } from 'googleapis';
 
 const WISHES_KEY = 'levi_wishes';
+const SHEET_NAME = 'Wishes';
 
 // Initialize Redis (uses environment variables from Vercel)
 const redis = process.env.UPSTASH_REDIS_REST_URL
@@ -10,6 +12,25 @@ const redis = process.env.UPSTASH_REDIS_REST_URL
       token: process.env.UPSTASH_REDIS_REST_TOKEN,
     })
   : null;
+
+// Initialize Google Sheets
+let sheets = null;
+let spreadsheetId = null;
+
+try {
+  if (process.env.GOOGLE_SHEETS_CREDENTIALS && process.env.GOOGLE_SHEET_ID) {
+    const credentials = JSON.parse(process.env.GOOGLE_SHEETS_CREDENTIALS);
+    const auth = new google.auth.GoogleAuth({
+      credentials,
+      scopes: ['https://www.googleapis.com/auth/spreadsheets'],
+    });
+    sheets = google.sheets({ version: 'v4', auth });
+    spreadsheetId = process.env.GOOGLE_SHEET_ID;
+    console.log('✅ Google Sheets integration initialized');
+  }
+} catch (error) {
+  console.warn('⚠️ Google Sheets initialization failed:', error.message);
+}
 
 const INITIAL_WISHES = [
   {
@@ -60,6 +81,62 @@ async function saveWishes(wishes) {
   await redis.set(WISHES_KEY, JSON.stringify(wishes));
 }
 
+// Google Sheets helper functions
+async function ensureSheetHeaders() {
+  if (!sheets || !spreadsheetId) return;
+
+  try {
+    const range = `${SHEET_NAME}!A1:F1`;
+    const response = await sheets.spreadsheets.values.get({
+      spreadsheetId,
+      range,
+    });
+
+    // If no headers exist, add them
+    if (!response.data.values || response.data.values.length === 0) {
+      await sheets.spreadsheets.values.update({
+        spreadsheetId,
+        range,
+        valueInputOption: 'RAW',
+        resource: {
+          values: [['ID', 'Sender Name', 'Role', 'Message', 'Created At', 'Accent Color']],
+        },
+      });
+    }
+  } catch (error) {
+    console.error('Error ensuring headers:', error.message);
+  }
+}
+
+async function syncWishToSheet(wish) {
+  if (!sheets || !spreadsheetId) return;
+
+  try {
+    await ensureSheetHeaders();
+
+    const values = [[
+      wish.id,
+      wish.senderName,
+      wish.roleLabel,
+      wish.message,
+      wish.createdAt,
+      wish.accentBg,
+    ]];
+
+    await sheets.spreadsheets.values.append({
+      spreadsheetId,
+      range: `${SHEET_NAME}!A:F`,
+      valueInputOption: 'RAW',
+      insertDataOption: 'INSERT_ROWS',
+      resource: { values },
+    });
+
+    console.log(`✅ Synced wish ${wish.id} to Google Sheets`);
+  } catch (error) {
+    console.error('Error syncing wish to sheet:', error.message);
+  }
+}
+
 export default async function handler(req, res) {
   // Set CORS headers
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -102,6 +179,11 @@ export default async function handler(req, res) {
 
       wishes.unshift(newWish);
       await saveWishes(wishes);
+
+      // Auto-sync to Google Sheets if enabled
+      if (sheets && spreadsheetId) {
+        await syncWishToSheet(newWish);
+      }
 
       return res.status(201).json(newWish);
     } catch (error) {
