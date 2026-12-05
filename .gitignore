@@ -18,6 +18,11 @@ server/wishes.json
 # Google Sheets credentials (NEVER commit this!)
 server/google-credentials.json
 google-credentials.json
+**/google-credentials*.json
+
+# Large source files
+source code.zip
+*.zip
 
 # Logs
 *.log
