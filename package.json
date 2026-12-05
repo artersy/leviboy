@@ -13,7 +13,6 @@
     "@react-three/drei": "^9.122.0",
     "@react-three/fiber": "^8.18.0",
     "@types/three": "^0.187.0",
-    "@upstash/redis": "^1.41.1",
     "googleapis": "^140.0.0",
     "lucide-react": "^0.263.1",
     "react": "^18.2.0",
