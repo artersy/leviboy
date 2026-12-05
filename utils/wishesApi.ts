@@ -1,5 +1,13 @@
 const API_BASE_URL = import.meta.env.VITE_API_URL || '';
 
+// Remove trailing /api if it exists to prevent double /api/api
+const normalizeBaseUrl = (url: string) => {
+  if (!url) return '';
+  return url.replace(/\/api\/?$/, '');
+};
+
+const BASE_URL = normalizeBaseUrl(API_BASE_URL);
+
 export interface GuestWish {
   id: string;
   senderName: string;
@@ -11,7 +19,7 @@ export interface GuestWish {
 
 export async function fetchWishes(): Promise<GuestWish[]> {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/wishes`);
+    const response = await fetch(`${BASE_URL}/api/wishes`);
     if (!response.ok) {
       throw new Error('Failed to fetch wishes');
     }
@@ -30,7 +38,7 @@ export async function submitWish(wish: {
   accentBg: string;
 }): Promise<GuestWish | null> {
   try {
-    const response = await fetch(`${API_BASE_URL}/api/wishes`, {
+    const response = await fetch(`${BASE_URL}/api/wishes`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
